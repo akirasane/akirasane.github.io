@@ -61,13 +61,7 @@ export default function RootLayout({
     >
       <body className="h-full flex flex-col overflow-hidden">
         <div id="splash" aria-hidden="true">
-          <div className="splash-inner">
-            <div className="splash-ring" />
-            <div className="splash-mono">&lt;CT /&gt;</div>
-            <div className="splash-name">Chatkawin Taola</div>
-            <div className="splash-sub">Full Stack Developer &amp; System Analyst</div>
-            <div className="splash-bar"><span /></div>
-          </div>
+          <div className="splash-ring" />
         </div>
         {children}
       </body>
