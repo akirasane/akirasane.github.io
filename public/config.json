@@ -3,7 +3,7 @@
     "name": "Chatkawin taola",
     "title": "Full Stack Developer & System Analyst",
     "bio": "Passionate developer with experience building scalable web applications and analyzing complex business requirements.",
-    "avatarUrl": "https://files.omelettesalmon.com/img/avatar.jpg",
+    "avatarUrl": "https://files.omelettesalmon.com/uploads/6a1b9ed90c7f-88e90404-161c-4e2c-a840-81dd6b4e32ba.png",
     "resumeUrl": "",
     "social": {
       "github": "https://github.com/akirasane",
@@ -19,50 +19,54 @@
     "ctaLinks": [
       {
         "label": "View My Work",
-        "target": "featured"
+        "target": "projects"
       },
       {
         "label": "About Me",
         "target": "about"
       }
-    ]
+    ],
+    "availability": {
+      "status": "open",
+      "text": "Open to work · Bangkok"
+    }
   },
   "experiences": [
     {
       "id": "exp-1",
-      "title": "System Analyst",
       "company": "Bangkok Expressway and Metro Public Company Limited",
+      "title": "Enterprise Application Architecture & Fullstack Developer",
       "startDate": "2025-10-01",
       "endDate": "",
-      "color": "indigo",
-      "description": "Analyzing business requirements and designing technical solutions. Leading system architecture decisions and ensuring alignment with business objectives."
+      "description": "Analyzing business requirements and designing technical solutions. Leading system architecture decisions and ensuring alignment with business objectives.",
+      "color": "lime"
     },
     {
       "id": "exp-2",
-      "title": "System Analyst & Full Stack Developer",
       "company": "Club 21 (Thailand) Co. Ltd.",
+      "title": "System Analyst & Full Stack Developer",
       "startDate": "2022-07-01",
       "endDate": "2025-08-31",
-      "color": "emerald",
-      "description": "Analyzed business requirements and developed full-stack solutions. Collaborated with stakeholders to deliver high-quality software products."
+      "description": "Analyzed business requirements and developed full-stack solutions. Collaborated with stakeholders to deliver high-quality software products.",
+      "color": "gray"
     },
     {
       "id": "exp-3",
-      "title": "Senior Programmer Support",
       "company": "Club 21 (Thailand) Co. Ltd.",
+      "title": "Senior Programmer Support",
       "startDate": "2021-03-01",
       "endDate": "2022-06-30",
-      "color": "gray",
-      "description": "Provided technical support and developed custom solutions for manufacturing operations. Maintained and enhanced existing systems."
+      "description": "Provided technical support and developed custom solutions for manufacturing operations. Maintained and enhanced existing systems.",
+      "color": "gray"
     },
     {
       "id": "exp-4",
-      "title": "Website Developer",
       "company": "Jowit Global Co.,LTD",
+      "title": "Website Developer",
       "startDate": "2020-01-01",
       "endDate": "2021-03-01",
-      "color": "gray",
-      "description": "Provided technical support and developed custom solutions for manufacturing operations. Maintained and enhanced existing systems."
+      "description": "Provided technical support and developed custom solutions for manufacturing operations. Maintained and enhanced existing systems.",
+      "color": "gray"
     }
   ],
   "skills": [
@@ -180,6 +184,12 @@
           "name": "CI/CD Pipelines",
           "proficiency": 25,
           "years": 1
+        },
+        {
+          "id": "7xm4ze8",
+          "name": "AWS CDK",
+          "proficiency": 50,
+          "years": 1
         }
       ]
     },
@@ -217,6 +227,52 @@
   ],
   "projects": [
     {
+      "id": "swato18",
+      "title": "Claudrift — Desktop GUI for Claude Code",
+      "description": "A Windows desktop app that puts a full graphical interface on Claude Code, with tabbed sessions, diff views and built-in management of plugins, MCP servers and settings.",
+      "tags": [
+        "Electron",
+        "TypeScript",
+        "React",
+        "Claude Agent SDK",
+        "MCP",
+        "node-pty",
+        "electron-vite",
+        "Vitest",
+        "GitHub Actions"
+      ],
+      "link": "https://github.com/akirasane/claudrift",
+      "imageUrl": "https://files.omelettesalmon.com/uploads/18af3410102f-screenshot-2026-11-15-225022.webp",
+      "featured": true
+    },
+    {
+      "id": "jshfkk9",
+      "title": "[Internal] AI-Powered Help Desk with Auto-Answer and Log Analysis",
+      "description": "Developed an internal AI-powered help desk that answers common support requests automatically and routes the rest to the right team. Integrated with AWS through an API that ingests and analyzes application logs, helping the team spot recurring issues and speed up troubleshooting.",
+      "tags": [
+        "React",
+        "Tailwind CSS",
+        "DotNet Core",
+        "SQL Server",
+        "AWS",
+        "AI"
+      ],
+      "link": "",
+      "imageUrl": ""
+    },
+    {
+      "id": "zgp40u2",
+      "title": "Git Graph Standalone",
+      "description": "A fast, modern desktop Git client built around a clear commit graph. Browse your repositories, see the full history at a glance, stage and commit, resolve merge conflicts, and run the everyday Git actions from the graph - no subscription, no IDE required.",
+      "tags": [
+        "Electron",
+        "Typescript",
+        "git"
+      ],
+      "link": "https://github.com/akirasane/git-graph-standalone",
+      "imageUrl": ""
+    },
+    {
       "id": "proj-2",
       "title": "E-Commerce Platform with Real-Time Stock Updates With POS Integration",
       "description": "Developed a custom e-commerce platform with product management with real-time stock updates, shopping cart, and payment integration.",
@@ -225,7 +281,8 @@
         "REST API"
       ],
       "link": "https://th.club21.com/",
-      "imageUrl": ""
+      "imageUrl": "https://files.omelettesalmon.com/uploads/d5c843953ed7-screenshot-2026-11-15-223845.webp",
+      "featured": true
     },
     {
       "id": "proj-0",
@@ -272,26 +329,13 @@
         "Anthropic API"
       ],
       "link": "https://github.com/akirasane/ScribSalmon",
-      "imageUrl": ""
+      "imageUrl": "https://files.omelettesalmon.com/uploads/bac4c03e956e-screenshot-2026-11-15-222435.webp",
+      "featured": true
     },
     {
       "id": "proj-1",
       "title": "[Internal]Instant Redemption Portal",
       "description": "Developed an internal portal for employees to redeem customer points for rewards. Integrated with existing CRM and loyalty systems.",
-      "tags": [
-        "Laravel",
-        "Tailwind CSS",
-        "MySQL",
-        "PHP",
-        "REST API"
-      ],
-      "link": "",
-      "imageUrl": ""
-    },
-    {
-      "id": "proj-3",
-      "title": "[Internal]Order Management System for E-Commerce Operations",
-      "description": "Designed and implemented an order management system to streamline e-commerce operations. Integrated with inventory and shipping systems for real-time updates.",
       "tags": [
         "Laravel",
         "Tailwind CSS",
@@ -316,6 +360,20 @@
       ],
       "link": "",
       "imageUrl": "https://files.omelettesalmon.com/img/pm.png"
+    },
+    {
+      "id": "proj-3",
+      "title": "[Internal]Order Management System for E-Commerce Operations",
+      "description": "Designed and implemented an order management system to streamline e-commerce operations. Integrated with inventory and shipping systems for real-time updates.",
+      "tags": [
+        "Laravel",
+        "Tailwind CSS",
+        "MySQL",
+        "PHP",
+        "REST API"
+      ],
+      "link": "",
+      "imageUrl": ""
     },
     {
       "id": "proj-4",
@@ -406,7 +464,7 @@
   ],
   "contact": {
     "email": "contact.chatkawin@gmail.com",
-    "phone": "+6694xxxx515",
+    "phone": "+66948989515",
     "location": "Bangkok, Thailand",
     "social": {
       "github": "https://github.com/akirasane",
@@ -415,5 +473,61 @@
       "website": "https://omelettesalmon.com"
     },
     "formEndpoint": ""
-  }
+  },
+  "analystSamples": [
+    {
+      "id": "3lq1hay",
+      "kind": "requirements",
+      "title": "Cloud Log Search Tool: Requirements Snapshot",
+      "summary": "This snapshot shows how I turn “let support staff find the right log entries” into testable rules. They cover who may search which source, limits on time range, how failures are reported, and what is recorded. Two points matter most: the tool must never hide an incomplete result, and every search must be traceable to a person.",
+      "imageUrl": "",
+      "imageAlt": "",
+      "requirements": [
+        "The system shall let a signed-in analyst search only the log sources for which that analyst holds an active access grant, and shall reject any other request with a reason.",
+        "The system shall require a source, a start time and an end time for every search, and shall reject a time range larger than the configured maximum.",
+        "When a source call fails, the system shall retry up to the configured limit and then return the entries already found with a visible warning that results are incomplete.",
+        "The system shall return results in pages and shall not load an entire result set into the browser at once.",
+        "The system shall mask values that match configured sensitive patterns (such as tokens and personal identifiers) before showing or exporting any entry.",
+        "The system shall record the user, source, time range, filter and outcome of every search, including rejected searches, in an audit log that analysts cannot edit.",
+        "The system shall let an analyst export the filtered results of a completed search to a file, and shall link the export to the original search request.",
+        "When an access grant expires, the system shall deny new searches on that source from the next request without requiring the analyst to sign out."
+      ]
+    },
+    {
+      "id": "7badgq2",
+      "kind": "erd",
+      "title": "Log Search Tool Data Model: Sources, Access Grants, Search Requests and Audit Trail",
+      "summary": "This ERD shows how I model who can search which log source, what was searched, and what came out of it. A many-to-many relationship between users and sources is resolved with an access grant table, so permissions can change without touching user records. Each search request is stored with its status, and exports and audit events link back to it for traceability.",
+      "imageUrl": "https://files.omelettesalmon.com/uploads/05ca07c163e8-log-search-er.webp",
+      "imageAlt": "Entity relationship diagram with six tables. Users and log sources are linked through access grants. A user and a source each have many search requests. A search request has many export files and many audit events. Primary and foreign keys are shown.",
+      "requirements": []
+    },
+    {
+      "id": "f81ljk4",
+      "kind": "flow",
+      "title": "Cloud Log Search Tool: Access Check, Two Log Sources and Partial-Result Fallback",
+      "summary": "This flow shows how I designed a log search tool that reads from two different sources: a live log service and archived storage. I added a validation and permission check before any query runs, and a retry decision when a source call fails. When retries run out, the tool returns partial results with a clear warning instead of failing silently or hiding the gap. Every outcome, including rejections, is written to an audit record.",
+      "imageUrl": "https://files.omelettesalmon.com/uploads/969320d9615a-log-search-flow.webp",
+      "imageAlt": "Top-to-bottom flowchart. A user submits a log search. Invalid or unauthorized requests are rejected. Valid ones query either live logs or archived files. Failed calls retry until a limit, then return partial results with a warning. Successful results are filtered and shown. All outcomes are audited.",
+      "requirements": []
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "srbshth",
+      "quote": "ให้ความสำคัญกับเอกสารที่ส่งต่อได้จริง ทั้ง flow, ERD และ requirement เขามักขอเป็นโครงสร้างชัดเจนและเป็นภาษาไทย-อังกฤษตามผู้อ่าน เพื่อให้ทีมนำไปใช้ต่อได้ทันที",
+      "name": "Danai Karapan",
+      "role": "Software Manager",
+      "company": "CLUB 21",
+      "link": ""
+    },
+    {
+      "id": "nk4i9et",
+      "quote": "ชอบให้ถามคำถามเพื่อเก็บ requirement ให้ครบก่อนลงมือเขียน และต้องการคำตอบตรงประเด็น ไม่คาดเดา เมื่อได้ข้อมูลไม่ครบ เขาจะให้เพิ่มจนชัดก่อนไปต่อ ทำให้งานวิเคราะห์ระบบเป็นขั้นเป็นตอนและตรวจสอบย้อนกลับได้",
+      "name": "Danai Karapan",
+      "role": "Software Manager",
+      "company": "CLUB 21",
+      "link": ""
+    }
+  ]
 }

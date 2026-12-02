@@ -17,41 +17,58 @@ export function usePortfolioStore(): PortfolioStore {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    const loadConfig = async () => {
+    let cancelled = false
+
+    const apply = (loaded: PortfolioData) => {
+      const config = sanitizeConfig(loaded)
+      if (cancelled) return
+      setData(config)
       try {
-        let config = DEFAULT_DATA
-        let loaded: PortfolioData | null = null
-        // Prefer the admin API; fall back to the bundled /config.json if it is down or unreachable.
-        try {
-          const api = await fetch(API_URL, { signal: AbortSignal.timeout(5000) })
-          if (api.ok) loaded = await api.json()
-        } catch {
-          // fall through to static config
-        }
-        if (!loaded) {
-          const response = await fetch('/config.json')
-          if (response.ok) loaded = await response.json()
-          else console.warn('Failed to load config, using defaults')
-        }
-        if (loaded) {
-          config = sanitizeConfig(loaded)
-          setData(config)
-        }
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('portfolio_data', JSON.stringify(config))
-        }
-      } catch (error) {
-        console.error('Error loading config.json:', error)
-        if (typeof window !== 'undefined') {
-          localStorage.setItem('portfolio_data', JSON.stringify(DEFAULT_DATA))
-        }
-        // Falls back to DEFAULT_DATA
-      } finally {
-        setLoading(false)
+        localStorage.setItem('portfolio_data', JSON.stringify(config))
+      } catch {
+        // storage unavailable / full — ignore
       }
     }
 
+    const fetchJson = async (url: string, timeoutMs: number): Promise<PortfolioData | null> => {
+      try {
+        const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
+        return res.ok ? await res.json() : null
+      } catch {
+        return null
+      }
+    }
+
+    const loadConfig = async () => {
+      // 1. Render instantly from the last cached copy (stale-while-revalidate).
+      let hasCache = false
+      try {
+        const cached = localStorage.getItem('portfolio_data')
+        if (cached) {
+          setData(sanitizeConfig(JSON.parse(cached)))
+          hasCache = true
+        }
+      } catch {
+        // corrupt cache — ignore
+      }
+
+      // 2. No cache (first visit): show the fast same-origin static config right away
+      //    instead of blocking on the remote admin API.
+      if (!hasCache) {
+        const local = await fetchJson('/config.json', 5000)
+        if (local) apply(local)
+      }
+      if (!cancelled) setLoading(false)
+
+      // 3. Refresh from the admin API in the background; update when it arrives.
+      const remote = await fetchJson(API_URL, 5000)
+      if (remote) apply(remote)
+    }
+
     loadConfig()
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   return { data, loading }
