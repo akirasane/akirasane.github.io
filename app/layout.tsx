@@ -64,7 +64,13 @@ export default function RootLayout({
       </head>
       <body className="h-full flex flex-col overflow-hidden">
         <div id="splash" aria-hidden="true">
-          <div className="splash-ring" />
+          <div className="splash-orb o1" />
+          <div className="splash-orb o2" />
+          <div className="splash-loader">
+            <div className="splash-glow" />
+            <div className="splash-sun" />
+            <div className="splash-core" />
+          </div>
         </div>
         {children}
       </body>

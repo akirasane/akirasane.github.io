@@ -576,38 +576,150 @@ main:focus {
   display: none;
 }
 
-/* ── Landing splash (server-rendered, shows before any JS loads) ───────── */
+/* ── Landing splash: Cosmic eclipse (server-rendered, shows before any JS) ── */
+/* =====================================================================
+   SPLASH · shared base (same idea as A, B, C; the grid is a floor here)
+   Exit: set <html data-ready="1"> once the app has hydrated.
+   ===================================================================== */
 #splash {
+  /* tokens */
+  --bg: rgb(6, 0, 16);
+  --indigo: #6366f1;
+  --violet: #a78bfa;
+  --pink: #f472b6;
+  --cyan: #06b6d4;
+  --s: clamp(10rem, 32cqmin, 21rem); /* loader diameter: 160px phone -> 336px 4K */
+  --t: 1;                            /* time multiplier; reduced-motion raises it */
+
   position: fixed;
   inset: 0;
   z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  container-type: size;              /* cqmin = 1% of the shorter screen side */
   background:
-    radial-gradient(600px circle at 50% 45%, rgba(99, 102, 241, 0.18), transparent 70%),
-    rgb(6, 0, 16);
-  color: #f3f4f6;
-  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+    radial-gradient(90% 70% at 50% 0%, rgba(99, 102, 241, .12), transparent 60%),
+    var(--bg);
+  transition: opacity .7s ease, visibility 0s linear 0s;
 }
+
+/* soft vignette keeps the eye on the centre */
+#splash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, .55) 100%);
+}
+
+/* ambient aurora blobs (transform only) */
+.splash-orb {
+  position: absolute;
+  width: 75cqmin;
+  height: 75cqmin;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+  opacity: .25;
+  background: radial-gradient(closest-side, var(--c), transparent);
+}
+.splash-orb.o1 { --c: rgba(99, 102, 241, .75); left: -10cqmin; top: -14cqmin; animation: splash-drift-a calc(11s * var(--t)) ease-in-out infinite alternate; }
+.splash-orb.o2 { --c: rgba(244, 114, 182, .5); right: -14cqmin; bottom: -18cqmin; animation: splash-drift-b calc(13s * var(--t)) ease-in-out infinite alternate; }
+
+@keyframes splash-drift-a {
+  from { transform: translate3d(-4%, -3%, 0) scale(1); }
+  to   { transform: translate3d(8%, 6%, 0) scale(1.15); }
+}
+@keyframes splash-drift-b {
+  from { transform: translate3d(5%, 4%, 0) scale(1.1); }
+  to   { transform: translate3d(-8%, -6%, 0) scale(.95); }
+}
+
+/* loader wrapper: entrance + exit scale */
+.splash-loader {
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  animation: splash-in 1s cubic-bezier(.2, .7, .2, 1) backwards;
+}
+@keyframes splash-in {
+  from { opacity: 0; scale: .86; }
+}
+@keyframes splash-in-fade {
+  from { opacity: 0; }
+}
+
+/* ready: fade whole splash, scale loader up slightly */
 html[data-ready='1'] #splash {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+  transition: opacity .7s ease, visibility 0s linear .7s;
 }
-.splash-ring {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 9999px;
-  border: 3px solid rgba(99, 102, 241, 0.15);
-  border-top-color: #a78bfa;
-  animation: splashSpin 0.9s linear infinite;
+html[data-ready='1'] .splash-loader {
+  transform: scale(1.12);
 }
-html[data-ready='1'] .splash-ring {
-  transform: scale(1.1);
-  transition: transform 0.6s ease;
-}
-@keyframes splashSpin { to { transform: rotate(360deg); } }
+
+/* reduced motion: same composition, 8x slower, no scale */
 @media (prefers-reduced-motion: reduce) {
-  .splash-ring { animation-duration: 3s; }
+  #splash { --t: 8; }
+  .splash-loader { animation-name: splash-in-fade; }
+  html[data-ready='1'] .splash-loader { transform: none; }
+  html[data-ready='1'] #splash { transition: opacity .25s ease, visibility 0s linear .25s; }
+}
+
+/* =====================================================================
+   VARIANT D · COSMIC ECLIPSE (minimal)
+   Two circles: a dark planet eclipsing a conic sunset disc. Only the
+   corona turns. Transform and opacity only.
+   ===================================================================== */
+
+/* bloom behind the sun */
+.splash-glow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(244, 114, 182, .14), rgba(99, 102, 241, .1) 50%, transparent 74%);
+  animation: d-breathe calc(5s * var(--t)) ease-in-out infinite;
+}
+@keyframes d-breathe {
+  0%, 100% { opacity: .6; transform: scale(.94); }
+  50%      { opacity: 1;  transform: scale(1.05); }
+}
+
+/* corona: a conic sunset disc that turns; the planet hides its centre */
+.splash-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .84);
+  height: calc(var(--s) * .84);
+  margin: calc(var(--s) * -.42) 0 0 calc(var(--s) * -.42);
+  border-radius: 50%;
+  background: conic-gradient(var(--indigo), var(--violet) 25%, var(--pink) 50%, var(--violet) 75%, var(--indigo));
+  box-shadow: 0 0 calc(var(--s) * .12) rgba(167, 139, 250, .3);
+  animation: d-spin calc(3s * var(--t)) linear infinite;
+}
+@keyframes d-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* planet: opaque, so the sun reads as an eclipse; rim-lit from the top left */
+.splash-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--s) * .56);
+  height: calc(var(--s) * .56);
+  margin: calc(var(--s) * -.28) 0 0 calc(var(--s) * -.28);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 26%, rgba(167, 139, 250, .28), transparent 55%),
+    #0a0220;
+  box-shadow:
+    inset 0 0 0 1px rgba(244, 114, 182, .3),
+    inset calc(var(--s) * .012) calc(var(--s) * .012) calc(var(--s) * .02) rgba(196, 181, 253, .55),
+    0 0 calc(var(--s) * .05) rgba(244, 114, 182, .45);
 }
