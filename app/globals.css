@@ -575,3 +575,104 @@ main:focus {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ── Landing splash (server-rendered, shows before any JS loads) ───────── */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(600px circle at 50% 45%, rgba(99, 102, 241, 0.18), transparent 70%),
+    rgb(6, 0, 16);
+  color: #f3f4f6;
+  transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+}
+html[data-ready='1'] #splash {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 2rem;
+  text-align: center;
+  animation: splashIn 0.7s ease-out both;
+}
+html[data-ready='1'] .splash-inner {
+  transform: scale(1.04);
+  transition: transform 0.6s ease;
+}
+.splash-ring {
+  position: absolute;
+  top: -1.5rem;
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(99, 102, 241, 0.15);
+  border-top-color: #a78bfa;
+  animation: splashSpin 1.1s linear infinite;
+}
+.splash-mono {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #a78bfa;
+  animation: splashPulse 1.8s ease-in-out infinite;
+}
+.splash-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: linear-gradient(100deg, #f3f4f6 35%, #a78bfa 60%, #f472b6 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.splash-sub {
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+.splash-bar {
+  width: 10rem;
+  height: 2px;
+  margin-top: 1rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.splash-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6366f1, #a78bfa);
+  animation: splashBar 1.2s ease-in-out infinite;
+}
+@keyframes splashIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes splashSpin { to { transform: rotate(360deg); } }
+@keyframes splashPulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+@keyframes splashBar {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(350%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .splash-ring, .splash-mono, .splash-bar span { animation: none; }
+}

@@ -217,6 +217,18 @@ export default function HomeClient() {
     }
   }, [mode, loading])
 
+  // Dismiss the server-rendered landing splash once content can show, but keep
+  // it up for a short minimum so the animation doesn't just flash.
+  useEffect(() => {
+    if (loading && mode !== 'terminal') return
+    const MIN_SPLASH_MS = 900
+    const wait = Math.max(0, MIN_SPLASH_MS - performance.now())
+    const t = setTimeout(() => {
+      document.documentElement.dataset.ready = '1'
+    }, wait)
+    return () => clearTimeout(t)
+  }, [loading, mode])
+
   const handleModeToggle = (newMode: 'terminal' | 'gui') => {
     setIsTransitioning(true)
     setTimeout(() => {
