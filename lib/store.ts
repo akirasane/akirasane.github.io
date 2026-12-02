@@ -12,6 +12,20 @@ interface PortfolioStore {
   loading: boolean
 }
 
+async function fetchJson(url: string, timeoutMs: number): Promise<PortfolioData | null> {
+  try {
+    const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
+    return res.ok ? await res.json() : null
+  } catch {
+    return null
+  }
+}
+
+// Kick off the same-origin config request as soon as this module is evaluated
+// (in parallel with React hydration) instead of waiting for the component to mount.
+const staticConfigPromise: Promise<PortfolioData | null> | null =
+  typeof window !== 'undefined' ? fetchJson('/config.json', 5000) : null
+
 export function usePortfolioStore(): PortfolioStore {
   const [data, setData] = useState<PortfolioData>(DEFAULT_DATA)
   const [loading, setLoading] = useState(true)
@@ -27,15 +41,6 @@ export function usePortfolioStore(): PortfolioStore {
         localStorage.setItem('portfolio_data', JSON.stringify(config))
       } catch {
         // storage unavailable / full — ignore
-      }
-    }
-
-    const fetchJson = async (url: string, timeoutMs: number): Promise<PortfolioData | null> => {
-      try {
-        const res = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) })
-        return res.ok ? await res.json() : null
-      } catch {
-        return null
       }
     }
 
@@ -55,7 +60,7 @@ export function usePortfolioStore(): PortfolioStore {
       // 2. No cache (first visit): show the fast same-origin static config right away
       //    instead of blocking on the remote admin API.
       if (!hasCache) {
-        const local = await fetchJson('/config.json', 5000)
+        const local = await (staticConfigPromise ?? fetchJson('/config.json', 5000))
         if (local) apply(local)
       }
       if (!cancelled) setLoading(false)

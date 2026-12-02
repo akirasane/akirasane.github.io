@@ -4,13 +4,16 @@ import { useState, useEffect } from 'react'
 import FadeContent from '@/components/reactbits/FadeContent'
 import Magnet from '@/components/reactbits/Magnet'
 import ProfileCard from '@/components/reactbits/ProfileCard'
-import FloatingLines from '@/components/reactbits/FloatingLines'
+import dynamic from 'next/dynamic'
 import type { Profile, PortfolioData } from '@/lib/types'
 
 interface AboutSectionProps {
   profile: Profile
   portfolioData: PortfolioData
 }
+
+// three.js is heavy and this background is below the fold — load it lazily
+const FloatingLines = dynamic(() => import('@/components/reactbits/FloatingLines'), { ssr: false })
 
 const PLACEHOLDER_AVATAR = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='22' fill='%236366f1'/%3E%3Ccircle cx='50' cy='95' r='38' fill='%236366f1'/%3E%3C/svg%3E`
 

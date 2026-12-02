@@ -59,6 +59,9 @@ export default function RootLayout({
       data-theme="dark"
       className={cn("h-full", "antialiased", geistSans.variable, jetbrainsMono.variable, "font-sans")}
     >
+      <head>
+        <link rel="preload" href="/config.json" as="fetch" crossOrigin="anonymous" />
+      </head>
       <body className="h-full flex flex-col overflow-hidden">
         <div id="splash" aria-hidden="true">
           <div className="splash-ring" />
