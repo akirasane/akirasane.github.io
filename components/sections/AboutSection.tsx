@@ -15,23 +15,8 @@ interface AboutSectionProps {
 const PLACEHOLDER_AVATAR = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='40' r='22' fill='%236366f1'/%3E%3Ccircle cx='50' cy='95' r='38' fill='%236366f1'/%3E%3C/svg%3E`
 
 export default function AboutSection({ profile, portfolioData }: AboutSectionProps) {
-  const [pdfLoading, setPdfLoading] = useState(false)
   const [htmlLoading, setHtmlLoading] = useState(false)
   const [pdfError, setPdfError] = useState<string | null>(null)
-
-  const handleDownloadResume = async () => {
-    setPdfLoading(true)
-    setPdfError(null)
-    try {
-      const { generateResumePDF } = await import('@/lib/pdf')
-      if (!portfolioData) throw new Error('No portfolio data found')
-      await generateResumePDF(portfolioData)
-    } catch (err) {
-      setPdfError(err instanceof Error ? err.message : 'Failed to generate PDF')
-    } finally {
-      setPdfLoading(false)
-    }
-  }
 
   const handleOpenHtmlResume = async () => {
     setHtmlLoading(true)
@@ -48,7 +33,7 @@ export default function AboutSection({ profile, portfolioData }: AboutSectionPro
   }
 
   const handleContactClick = () => {
-    handleDownloadResume()
+    handleOpenHtmlResume()
   }
 
   const useIsMobile = () => {
@@ -97,7 +82,7 @@ export default function AboutSection({ profile, portfolioData }: AboutSectionPro
               title={profile.title}
               handle="akirasane"
               status="Online"
-              contactText="Download Resume"
+              contactText="Resume"
               avatarUrl={profile.avatarUrl || '/img/avatar.jpg'}
               showUserInfo={isMobile}
               enableTilt={true}
@@ -189,18 +174,8 @@ export default function AboutSection({ profile, portfolioData }: AboutSectionPro
               <div className="flex flex-col sm:flex-row gap-4">
                 <Magnet>
                   <button
-                    onClick={handleDownloadResume}
-                    disabled={pdfLoading || htmlLoading}
-                    className="rounded-full px-8 py-3 font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-                    style={{ background: 'var(--accent-primary)', color: '#fff' }}
-                  >
-                    {pdfLoading ? 'Generating…' : 'Download PDF'}
-                  </button>
-                </Magnet>
-                <Magnet>
-                  <button
                     onClick={handleOpenHtmlResume}
-                    disabled={pdfLoading || htmlLoading}
+                    disabled={htmlLoading}
                     className="rounded-full px-8 py-3 font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
                     style={{ background: 'var(--card-bg)', color: 'var(--text-primary)', border: '1px solid var(--accent-primary)' }}
                   >

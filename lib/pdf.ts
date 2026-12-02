@@ -2007,7 +2007,10 @@ export async function generateResumePDF(data: PortfolioData): Promise<void> {
  *
  * DROP-IN replacement — signature and all ${...} bindings unchanged.
  */
-export async function generateResumeHTML(data: PortfolioData): Promise<void> {
+export async function generateResumeHTML(
+  data: PortfolioData,
+  options: { autoPrint?: boolean } = {},
+): Promise<void> {
   const { profile, experiences, skills, projects } = data
   const currentOrigin = typeof window !== 'undefined' ? window.location.origin : 'https://akirasane.github.io'
 
@@ -2434,5 +2437,11 @@ export async function generateResumeHTML(data: PortfolioData): Promise<void> {
   if (printWindow) {
     printWindow.document.write(htmlContent)
     printWindow.document.close()
+    if (options.autoPrint) {
+      // Open the browser print dialog (choose "Save as PDF") once the page has rendered
+      const doPrint = () => setTimeout(() => printWindow.print(), 400)
+      if (printWindow.document.readyState === 'complete') doPrint()
+      else printWindow.addEventListener('load', doPrint)
+    }
   }
 }

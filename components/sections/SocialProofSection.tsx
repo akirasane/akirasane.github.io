@@ -93,7 +93,7 @@ export default function SocialProofSection({ profile, portfolioData, testimonial
               className="rounded-full px-[2rem] py-[0.75rem] font-semibold transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
               style={{ background: 'var(--accent-primary)', color: '#fff' }}
             >
-              {loading ? 'Generating…' : 'Download Resume'}
+              {loading ? 'Opening…' : 'Download Resume'}
             </button>
             {github && (
               <a href={github} target="_blank" rel="noopener noreferrer" className={linkClass} style={linkStyle}>

@@ -17,11 +17,11 @@ export function useResumeDownload(portfolioData: PortfolioData) {
     setLoading(true)
     setError(null)
     try {
-      const { generateResumePDF } = await import('@/lib/pdf')
+      const { generateResumeHTML } = await import('@/lib/pdf')
       if (!portfolioData) throw new Error('No portfolio data found')
-      await generateResumePDF(portfolioData)
+      await generateResumeHTML(portfolioData, { autoPrint: true })
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to generate PDF')
+      setError(err instanceof Error ? err.message : 'Failed to open resume')
     } finally {
       setLoading(false)
     }
