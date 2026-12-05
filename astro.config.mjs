@@ -6,7 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   site: 'https://akirasane.github.io',
   output: 'static',
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/resume.html') })],
+  // The résumé (/resume/, plus the old /resume.html redirect) repeats the home page: keep it out of the sitemap.
+  integrations: [sitemap({ filter: (page) => !/\/resume(\.html|\/)$/.test(page) })],
   vite: {
     plugins: [tailwindcss()],
   },

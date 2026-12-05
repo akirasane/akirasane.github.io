@@ -18,6 +18,21 @@ export function formatRange(start: string, end: string): string {
   return `${formatMonth(start)} — ${end ? formatMonth(end) : 'Now'}`
 }
 
+/** "Chatkawin taola" → "Chatkawin Taola". */
+export function displayName(name: string): string {
+  return name.replace(/\b\p{Ll}/gu, (c) => c.toUpperCase())
+}
+
+/** The address if it looks like a plain email (safe for mailto:), else "". */
+export function safeEmail(email: string | undefined): string {
+  return email && /^[^\s@<>"]+@[^\s@<>"]+$/.test(email) ? email : ''
+}
+
+/** "https://www.linkedin.com/in/x/" → "linkedin.com/in/x": a URL short enough to print. */
+export function shortUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')
+}
+
 /** A link usable as href: safe, non-empty. */
 export function safeHref(url: string | undefined): string | null {
   return url && isSafeUrl(url) ? url : null
@@ -172,8 +187,10 @@ export function navItems(data: PortfolioData): NavItem[] {
   ]
 }
 
+export const RESUME_PATH = '/resume/'
+
 /** Résumé link: an external PDF when the config sets one, else the generated page. */
 export function resumeHref(data: PortfolioData): string {
   const url = data.profile.resumeUrl
-  return url && /^https:\/\//i.test(url) && isSafeUrl(url) ? url : '/resume.html'
+  return url && /^https:\/\//i.test(url) && isSafeUrl(url) ? url : RESUME_PATH
 }

@@ -11,12 +11,12 @@ import Stack from '@/src/components/Stack.astro'
 import Proof from '@/src/components/Proof.astro'
 import Contact from '@/src/components/Contact.astro'
 import { getPortfolioData } from '@/lib/content'
-import { certRows, experienceRows, navItems, resumeHref, splitProjects } from '@/lib/site'
+import { certRows, displayName, experienceRows, navItems, resumeHref, splitProjects } from '@/lib/site'
 
 const data = await getPortfolioData()
 const { profile, landing } = data
 
-const name = profile.name.replace(/\b\p{Ll}/gu, (c) => c.toUpperCase()) // "Chatkawin taola" → "Chatkawin Taola"
+const name = displayName(profile.name)
 const { featured, rest } = splitProjects(data.projects)
 const experience = experienceRows(data.experiences)
 const current = experience.find((e) => e.current)

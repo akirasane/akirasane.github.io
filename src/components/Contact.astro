@@ -1,7 +1,7 @@
 ---
 import SectionHead from './SectionHead.astro'
 import type { ContactInfo } from '@/lib/types'
-import { safeHref } from '@/lib/site'
+import { safeEmail, safeHref } from '@/lib/site'
 
 interface Props {
   contact: ContactInfo
@@ -13,7 +13,7 @@ const LABELS: Record<string, string> = { github: 'GitHub', linkedin: 'LinkedIn',
 const socials = Object.entries(contact.social)
   .map(([key, url]) => ({ label: LABELS[key] ?? key, href: safeHref(url) }))
   .filter((s): s is { label: string; href: string } => s.href !== null)
-const email = /^[^\s@<>"]+@[^\s@<>"]+$/.test(contact.email) ? contact.email : ''
+const email = safeEmail(contact.email)
 ---
 
 <section id="contact" aria-labelledby="contact-h" class="overflow-hidden bg-accent text-ink">

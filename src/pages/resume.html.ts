@@ -1,12 +1,9 @@
 import type { APIRoute } from 'astro'
-import { getPortfolioData } from '@/lib/content'
-import { buildResumeHTML } from '@/lib/resume'
+import { RESUME_PATH } from '@/lib/site'
 
-// Printable résumé, generated from the same config as the site at build time.
-export const GET: APIRoute = async ({ site }) => {
-  const data = await getPortfolioData()
-  const origin = (site ?? new URL('https://akirasane.github.io')).origin
-  return new Response(buildResumeHTML(data, origin), {
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
-  })
-}
+// The résumé used to live at /resume.html; keep old links working (static hosting: no server redirects).
+export const GET: APIRoute = () =>
+  new Response(
+    `<!doctype html><meta charset="utf-8"><title>Résumé</title><meta name="robots" content="noindex"><link rel="canonical" href="${RESUME_PATH}"><meta http-equiv="refresh" content="0; url=${RESUME_PATH}"><a href="${RESUME_PATH}">Résumé</a>`,
+    { headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+  )

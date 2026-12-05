@@ -10,13 +10,16 @@ interface Props {
   title?: string
   description?: string
   image?: string
+  /** false on pages without the hero intro, so visiting them doesn't mark the intro as seen. */
+  intro?: boolean
+  noindex?: boolean
 }
 
 const defaultTitle = 'Chatkawin Taola — Full Stack Developer & System Analyst'
 const defaultDescription =
   'Passionate developer with experience building scalable web applications and analyzing complex business requirements.'
 
-const { title = defaultTitle, description = defaultDescription, image = '/img/avatar.jpg' } = Astro.props
+const { title = defaultTitle, description = defaultDescription, image = '/img/avatar.jpg', intro = true, noindex = false } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(image, Astro.site)
 ---
@@ -29,6 +32,7 @@ const ogImage = new URL(image, Astro.site)
     <meta name="theme-color" content="#0b0b0b" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
@@ -47,10 +51,11 @@ const ogImage = new URL(image, Astro.site)
     <meta name="twitter:image" content={ogImage} />
 
     <!-- Runs before first paint: marks JS as available and plays the intro once per browser session. -->
-    <script is:inline>
+    <script is:inline data-intro={intro ? '1' : ''}>
       (function () {
         var root = document.documentElement
         root.classList.add('js')
+        if (!document.currentScript.dataset.intro) return
         try {
           if (sessionStorage.getItem('intro-seen')) root.classList.add('no-intro')
           else sessionStorage.setItem('intro-seen', '1')
