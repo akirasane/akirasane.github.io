@@ -96,6 +96,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-sans);
+  /* Symbols like ↗ draw as colour emoji on phones; ask for the text glyph (markup also adds U+FE0E). */
+  font-variant-emoji: text;
   -webkit-font-smoothing: antialiased;
 }
 ::selection {

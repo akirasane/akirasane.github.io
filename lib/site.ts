@@ -93,7 +93,7 @@ export function projectKind(p: Project): ProjectKind {
 }
 
 export function linkLabel(url: string): string {
-  return /^https:\/\/github\.com\//i.test(url) ? 'GitHub ↗' : 'Live site ↗'
+  return /^https:\/\/github\.com\//i.test(url) ? 'GitHub ↗︎' : 'Live site ↗︎'
 }
 
 export interface FeaturedProject {

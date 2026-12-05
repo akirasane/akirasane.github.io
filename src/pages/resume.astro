@@ -138,7 +138,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
                   {certs.map((c) => (
                     <li class="cert">
                       <p class="cert-name">
-                        {c.href ? <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name} ↗</a> : c.name}
+                        {c.href ? <a href={c.href} target="_blank" rel="noopener noreferrer">{c.name} ↗︎</a> : c.name}
                       </p>
                       <p class="cert-meta">{c.issuer} · {c.date}</p>
                     </li>
@@ -158,7 +158,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
               {featured.map((p) => (
                 <li>
                   <h3 class="proj-title">
-                    {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗</a> : p.name}
+                    {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗︎</a> : p.name}
                   </h3>
                   {p.tagline && <p class="company">{p.tagline}</p>}
                   <p class="text">{p.description}</p>
@@ -502,6 +502,8 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     :global(html),
     :global(body) {
       margin: 0;
+      height: auto !important;
+      min-height: 0 !important;
       background: #fff !important;
     }
     /* Only the sheet prints. Hide every other child of <body> (page toolbar, skip link, Astro's dev
@@ -519,6 +521,11 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     /* White paper in print; the on-screen sheet stays bone. Layout is identical, only the colour changes. */
     .sheet {
       margin: 0;
+      /* 1mm under A4: a sheet of exactly 297mm (1122.52px) rounds up past the page edge in some browsers
+         (phones especially) and prints a blank page 2. The bottom padding absorbs the 1mm. */
+      height: 296mm;
+      break-inside: avoid;
+      break-after: avoid;
       background: #fff;
       box-shadow: none;
       print-color-adjust: exact;
