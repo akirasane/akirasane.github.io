@@ -26,7 +26,7 @@ const email = safeEmail(contact.email)
       email && (
         <a
           href={`mailto:${email}`}
-          class="reveal mt-12 inline-block break-all fs:mt-8 border-b-4 border-ink text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold"
+          class="reveal mt-12 inline-block border-b-4 border-ink py-2 text-[clamp(1.125rem,4.8vw,2.5rem)] font-bold [overflow-wrap:anywhere] sm:text-[clamp(1.5rem,2.8vw,2.5rem)] fs:mt-8"
         >
           {email}
         </a>
@@ -36,14 +36,14 @@ const email = safeEmail(contact.email)
       <nav aria-label="Social" class="flex flex-wrap gap-6">
         {
           socials.map((s) => (
-            <a href={s.href} target="_blank" rel="noopener noreferrer" class="hover:underline">
+            <a href={s.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center hover:underline">
               {s.label} ↗
             </a>
           ))
         }
       </nav>
       <span>© {new Date().getFullYear()} {name}</span>
-      <a href="#top" class="hover:underline">Back to top ↑</a>
+      <a href="#top" class="inline-flex min-h-11 items-center hover:underline">Back to top ↑</a>
     </div>
   </div>
 </section>

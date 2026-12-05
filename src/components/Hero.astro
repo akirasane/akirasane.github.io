@@ -43,7 +43,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     })()
   </script>
 
-  <div class="mx-auto flex w-full max-w-[85rem] flex-1 flex-col justify-center px-5 py-14 sm:px-10">
+  <div class="mx-auto flex w-full max-w-[85rem] flex-1 flex-col justify-center px-5 py-14 sm:px-10 [@media(max-height:500px)]:py-6">
     <h1 class="display hero-title" aria-label={headline}>
       {
         words.map((word, li) => {
@@ -70,7 +70,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
       }
     </h1>
 
-    <div class="mt-10 flex flex-wrap items-end justify-between gap-8">
+    <div class="mt-10 flex flex-wrap items-end justify-between gap-8 [@media(max-height:500px)]:mt-5 [@media(max-height:500px)]:gap-4">
       <p class="enter m-0 max-w-[33.75rem] text-lg leading-relaxed text-muted" style="--d: .8s">{intro}</p>
       <div class="flex flex-wrap gap-3">
         <a
@@ -87,7 +87,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     </div>
   </div>
 
-  <div class="enter marquee mt-14 border-y border-line bg-ink-2" style="--d: 1.1s" aria-hidden="true">
+  <div class="enter marquee mt-14 [@media(max-height:500px)]:mt-0 border-y border-line bg-ink-2" style="--d: 1.1s" aria-hidden="true">
     <div class="marquee-track display py-4 text-[2rem] text-faint" style="--speed: 28s">
       {
         [...ribbon, ...ribbon].map((item) => (

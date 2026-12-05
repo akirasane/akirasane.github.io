@@ -22,7 +22,7 @@ const { testimonials, certs } = Astro.props
           const thai = isThai(t.quote)
           return (
             <figure class="reveal m-0">
-              <div class="display text-8xl leading-[0.6] text-accent" aria-hidden="true">
+              <div class="display h-10 text-7xl leading-[0.85] text-accent sm:h-14 sm:text-8xl" aria-hidden="true">
                 “
               </div>
               <blockquote
@@ -52,7 +52,7 @@ const { testimonials, certs } = Astro.props
                 {c.href && <span aria-hidden="true"> ↗</span>}
               </span>
               <span class="min-w-0 flex-[1_1_15rem] text-[0.9375rem]">{c.issuer}</span>
-              <span class="w-24 flex-none text-right font-mono text-[0.8125rem]">{c.date}</span>
+              <span class="flex-none font-mono text-[0.8125rem] sm:w-24 sm:text-right">{c.date}</span>
             </>
           )
           return (

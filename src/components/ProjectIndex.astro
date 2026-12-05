@@ -24,7 +24,7 @@ const { projects } = Astro.props
               {p.href && <span aria-hidden="true"> ↗</span>}
             </span>
             <span class="mono-label min-w-0 flex-[1_1_15rem] text-xs">{p.stack}</span>
-            <span class="mono-label w-28 flex-none text-right text-xs">{p.kind}</span>
+            <span class="mono-label flex-none text-xs sm:w-28 sm:text-right">{p.kind}</span>
           </>
         )
         return (
