@@ -20,10 +20,11 @@ const { projects, total } = Astro.props
       projects.map((p, i) => (
         <article
           class:list={[
-            'reveal group flex flex-wrap items-center gap-10 border-t border-line py-12',
+            'reveal stagger group flex flex-wrap items-center gap-10 border-t border-line py-12',
             'fs:flex-col fs:flex-nowrap fs:items-start fs:gap-4 fs:border fs:p-7',
             i === projects.length - 1 && 'border-b',
           ]}
+          style={`--i: ${i}`}
         >
           <div class="num-fill display outline-text hidden w-[8.75rem] flex-none text-[7.5rem] leading-none md:block fs:w-auto fs:text-[min(4.5vw,9vh)]" style="--stroke: var(--color-faint); --stroke-w: 0.0938rem" aria-hidden="true">
             {p.number}

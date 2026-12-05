@@ -19,7 +19,7 @@ const words = splitHeadline(headline)
 const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${seconds.toFixed(2)}s)`
 ---
 
-<section id="top" aria-label="Introduction" class="relative flex min-h-[calc(100svh-var(--header-h))] flex-col overflow-hidden">
+<section id="top" aria-label="Introduction" class="hero relative flex min-h-[calc(100svh-var(--header-h))] flex-col overflow-hidden">
   <!-- Intro: counter + split curtain. Hidden on repeat visits (html.no-intro) and for reduced motion. -->
   <div class="intro" aria-hidden="true">
     <div class="intro-half intro-top">
@@ -68,7 +68,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
             const lineStart = li * LINE_STEP
             const outlined = li === 1
             return (
-              <span class:list={['hero-line', outlined && 'pl-[12%]']} aria-hidden="true">
+              <span class:list={['hero-line', outlined && 'pl-[12%]']} style={`--dir: ${li % 2 ? 1 : -1}`} aria-hidden="true">
                 <span class:list={['relative inline-block', outlined && 'outline-text']}>
                   {word.letters.map((ch, i) => (
                     <span class="hero-letter" style={delay(lineStart + i * LETTER_STEP)}>
@@ -88,7 +88,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
         }
       </h1>
 
-      <div class="flex flex-col gap-6 xl:pb-[0.4rem]">
+      <div class="hero-aside flex flex-col gap-6 xl:pb-[0.4rem]">
         <p class="enter m-0 max-w-[34rem] text-base leading-relaxed text-muted sm:text-lg" style="--d: .8s">{intro}</p>
         <div class="grid grid-cols-[1fr_auto] gap-3 sm:flex sm:flex-wrap">
           <a

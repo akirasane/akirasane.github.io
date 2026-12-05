@@ -17,11 +17,11 @@ const { testimonials, certs } = Astro.props
   {
     testimonials.length > 0 && (
       <div class="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2 fs:mt-10">
-        {testimonials.map((t) => {
+        {testimonials.map((t, i) => {
           const href = safeHref(t.link)
           const thai = isThai(t.quote)
           return (
-            <figure class="reveal m-0">
+            <figure class="reveal stagger m-0" style={`--i: ${i}`}>
               <div class="display h-10 text-7xl leading-[0.85] text-accent sm:h-14 sm:text-8xl" aria-hidden="true">
                 “
               </div>

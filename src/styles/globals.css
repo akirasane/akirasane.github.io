@@ -182,6 +182,27 @@ a {
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 }
+@keyframes k-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes k-drift {
+  to { transform: translateX(calc(var(--dir, 1) * 14vw)); opacity: 0.1; }
+}
+@keyframes k-lift-out {
+  to { transform: translateY(-4rem); opacity: 0; }
+}
+@keyframes k-recede {
+  to { transform: scale(0.9); opacity: 0.15; }
+}
+@keyframes k-panel {
+  from { clip-path: inset(4rem 4% 0 4% round 2rem); }
+  to { clip-path: inset(0 0 0 0 round 0); }
+}
+@keyframes k-photo {
+  from { clip-path: inset(100% 0 0 0); transform: scale(1.15); }
+  to { clip-path: inset(0 0 0 0); transform: none; }
+}
 @keyframes k-marquee-left {
   to { transform: translateX(-50%); }
 }
@@ -289,6 +310,61 @@ a {
   }
 }
 
+/* ── Scroll-linked motion (scrubbed by scroll position; Chrome/Edge) ──
+   Browsers without scroll-driven animations show everything static: nothing here hides content. */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  /* Accent bar under the header: how far down the page you are. */
+  .scroll-progress {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--color-accent);
+    transform-origin: left;
+    animation: k-progress 1ms linear both;
+    animation-timeline: scroll(root);
+  }
+  /* Hero leaving: the headline lines drift apart, the intro block lifts away. */
+  .hero {
+    view-timeline: --hero;
+  }
+  .hero-line,
+  .hero-aside {
+    animation: k-drift 1ms linear both;
+    animation-timeline: --hero;
+    animation-range: exit 0% exit 100%;
+  }
+  .hero-aside {
+    animation-name: k-lift-out;
+  }
+  /* Colour panels open from an inset card to full bleed as they come in. */
+  .panel {
+    animation: k-panel 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  /* About photo: curtain wipe up with a slow zoom-out. */
+  .reveal-photo {
+    animation: k-photo 1ms both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 40%;
+  }
+  /* Cards side by side arrive one after another (offset by --i); done once fully in view. */
+  .reveal.stagger {
+    animation-range: entry calc(var(--i, 0) * 12%) entry calc(60% + var(--i, 0) * 12%);
+  }
+}
+@supports not (animation-timeline: view()) {
+  html.js .reveal.stagger {
+    transition-delay: calc(var(--i, 0) * 0.12s);
+  }
+}
+
 /* ── Marquee ── */
 .marquee {
   overflow: hidden;
@@ -331,6 +407,22 @@ a {
   .row-hover:hover .row-arrow {
     opacity: 1;
     transform: translate(0.25rem, -50%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 75rem) and (min-height: 40rem) {
+    main > section:not(#top) {
+      transform-origin: 50% 100%;
+      animation: k-recede 1ms linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    main > section.panel {
+      animation: k-panel 1ms linear both, k-recede 1ms linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 90%, exit 0% exit 100%;
+    }
   }
 }
 
