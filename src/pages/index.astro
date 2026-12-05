@@ -36,7 +36,7 @@ const headline = landing.displayName || 'Analyze. Secure. Automate.'
 <Base title={`${name} — ${profile.title}`} description={profile.bio}>
   <Header name={name} items={navItems(data)} />
   <main id="main">
-    <Hero headline={headline} intro={intro} resumeHref={resumeHref(data)} ribbon={ribbon} brand={name} />
+    <Hero headline={headline} intro={intro} resumeHref={resumeHref(data)} ribbon={ribbon} brand={name} availability={availability} />
     <About name={name} bio={profile.bio} avatarUrl={profile.avatarUrl} role={current ? `${current.title} at ${current.company}` : ''} />
     {featured.length > 0 && <Work projects={featured} total={data.projects.length} />}
     {samples.length > 0 && <Analysis samples={samples} />}
