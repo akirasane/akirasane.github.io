@@ -170,6 +170,18 @@ a {
 @keyframes k-hide {
   to { visibility: hidden; }
 }
+@keyframes k-rise {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(100%); }
+  to { clip-path: inset(-25% -10% -25% -10%); transform: none; }
+}
+@keyframes k-fill {
+  from { background-position: 0 0; }
+  to { background-position: 0 100%; -webkit-text-stroke-color: var(--color-accent); }
+}
+@keyframes k-grow-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
 @keyframes k-marquee-left {
   to { transform: translateX(-50%); }
 }
@@ -212,6 +224,71 @@ a {
   }
 }
 
+/* ── Headline words rise out of a mask, staggered by --l ──
+   The h2 (.reveal-lines) is the timeline, so the moving words don't drive their own progress. */
+.ml {
+  display: inline-block;
+}
+.tl-fill {
+  transform-origin: top;
+}
+/* Work numbers: an accent fill rises inside the outline (background clipped to the glyphs). */
+.num-fill {
+  background: linear-gradient(to top, var(--color-accent) 50%, transparent 50%) 0 0 / 100% 200% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+@supports (animation-timeline: view()) {
+  .reveal-lines {
+    view-timeline: --head;
+  }
+  .ml {
+    animation: k-rise 1ms both;
+    animation-timeline: --head;
+    animation-range: entry calc(10% + var(--l, 0) * 5%) cover calc(30% + var(--l, 0) * 5%);
+  }
+  .num-fill {
+    animation: k-fill 1ms both;
+    animation-timeline: view();
+    animation-range: entry 50% cover 35%;
+  }
+  /* Experience rail: each row's segment draws down while the row scrolls in (page or inner list). */
+  .tl-row {
+    view-timeline: --row;
+  }
+  .tl-fill {
+    animation: k-grow-y 1ms both;
+    animation-timeline: --row;
+    animation-range: entry 0% entry 100%;
+  }
+}
+@supports not (animation-timeline: view()) {
+  html.js .ml {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(100%);
+    transition: clip-path 0.9s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: calc(var(--l, 0) * 0.08s);
+  }
+  html.js .is-in .ml {
+    clip-path: inset(-25% -10% -25% -10%);
+    transform: none;
+  }
+  html.js .num-fill {
+    transition: background-position 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s, -webkit-text-stroke-color 1s 0.2s;
+  }
+  html.js .is-in .num-fill {
+    background-position: 0 100%;
+    -webkit-text-stroke-color: var(--color-accent);
+  }
+  html.js .tl-fill {
+    transform: scaleY(0);
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s;
+  }
+  html.js .is-in .tl-fill {
+    transform: none;
+  }
+}
+
 /* ── Marquee ── */
 .marquee {
   overflow: hidden;
@@ -230,10 +307,31 @@ a {
 .row-hover {
   transition: background 0.25s, color 0.25s, padding 0.25s;
 }
-.row-hover:hover {
-  background: var(--color-bone);
-  color: var(--color-ink);
-  padding-left: 1.5rem;
+/* Only with a real pointer: on touch, :hover sticks after a tap. */
+@media (hover: hover) {
+  .row-hover:hover {
+    background: var(--color-bone);
+    color: var(--color-ink);
+    padding-left: 1.5rem;
+  }
+}
+.row-arrow {
+  position: absolute;
+  top: 50%;
+  left: 0.375rem;
+  color: var(--color-accent);
+  opacity: 0;
+  transform: translate(-0.5rem, -50%);
+  transition: opacity 0.25s, transform 0.25s;
+}
+@media (hover: hover) and (min-width: 64rem) {
+  .row-hover:hover {
+    padding-left: 2.25rem;
+  }
+  .row-hover:hover .row-arrow {
+    opacity: 1;
+    transform: translate(0.25rem, -50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

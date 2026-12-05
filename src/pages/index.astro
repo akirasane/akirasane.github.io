@@ -61,7 +61,37 @@ const headline = landing.displayName || 'Analyze. Secure. Automate.'
         },
         { rootMargin: '0px 0px -12% 0px' },
       )
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+      document.querySelectorAll('.reveal, .reveal-lines').forEach((el) => io.observe(el))
+    }
+
+    // Marquees speed up while the page scrolls (up to 4x), then ease back to normal.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let anims: Animation[] | null = null
+      let boost = 1
+      let rate = 1
+      let lastY = scrollY
+      let lastT = performance.now()
+      let raf = 0
+      const tick = () => {
+        boost += (1 - boost) * 0.06
+        rate += (boost - rate) * 0.2
+        const done = Math.abs(rate - 1) < 0.01
+        for (const a of anims!) a.playbackRate = done ? 1 : rate
+        raf = done ? 0 : requestAnimationFrame(tick)
+      }
+      addEventListener(
+        'scroll',
+        () => {
+          const now = performance.now()
+          const speed = Math.abs(scrollY - lastY) / Math.max(now - lastT, 1) // px per ms
+          lastY = scrollY
+          lastT = now
+          anims ??= [...document.querySelectorAll('.marquee-track')].flatMap((el) => el.getAnimations())
+          boost = Math.max(boost, Math.min(1 + speed * 1.5, 4))
+          if (!raf) raf = requestAnimationFrame(tick)
+        },
+        { passive: true },
+      )
     }
   </script>
 </Base>

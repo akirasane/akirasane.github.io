@@ -16,17 +16,17 @@ const KIND_LABEL: Record<AnalystSample['kind'], string> = {
 <section id="analysis" aria-labelledby="analysis-h" class="bg-bone text-ink">
   <div class="mx-auto w-full max-w-[85rem] px-5 py-28 sm:px-10 fs:py-12">
     <SectionHead number="03" label="How I analyze" light />
-    <h2 id="analysis-h" class="reveal display mt-12 text-[clamp(3.5rem,6.7vw,6rem)] leading-[0.95] fs:mt-8 fs:text-[min(5vw,9vh)]">
+    <h2 id="analysis-h" class="reveal-lines display mt-12 text-[clamp(3.5rem,6.7vw,6rem)] leading-[0.95] fs:mt-8 fs:text-[min(5vw,9vh)]">
       {
         samples.length === 3 ? (
           <>
-            One problem.
+            <span class="ml" style="--l: 0">One</span> <span class="ml" style="--l: 1">problem.</span>
             <br />
-            Three artifacts<span class="text-accent">.</span>
+            <span class="ml" style="--l: 2">Three</span> <span class="ml" style="--l: 3">artifacts<span class="text-accent">.</span></span>
           </>
         ) : (
           <>
-            How I analyze<span class="text-accent">.</span>
+            <span class="ml" style="--l: 0">How</span> <span class="ml" style="--l: 1">I</span> <span class="ml" style="--l: 2">analyze<span class="text-accent">.</span></span>
           </>
         )
       }

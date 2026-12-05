@@ -10,8 +10,8 @@ const { projects } = Astro.props
 
 <section id="index" aria-labelledby="index-h" class="scroll-section mx-auto w-full max-w-[85rem] px-5 py-28 sm:px-10 fs:py-12">
   <SectionHead number="04" label="Index" aside="All projects" />
-  <h2 id="index-h" class="reveal display mb-12 mt-12 text-[clamp(3.5rem,6.7vw,6rem)] leading-[0.95] fs:mb-8 fs:mt-8 fs:text-[min(5vw,9vh)]">
-    Everything<br class="fs:hidden" />{' '}else I built<span class="text-accent">.</span>
+  <h2 id="index-h" class="reveal-lines display mb-12 mt-12 text-[clamp(3.5rem,6.7vw,6rem)] leading-[0.95] fs:mb-8 fs:mt-8 fs:text-[min(5vw,9vh)]">
+    <span class="ml" style="--l: 0">Everything</span><br class="fs:hidden" />{' '}<span class="ml" style="--l: 1">else</span> <span class="ml" style="--l: 2">I</span> <span class="ml" style="--l: 3">built<span class="text-accent">.</span></span>
   </h2>
   <ul class="scroll-area m-0 list-none border-t border-line p-0" tabindex="0" aria-label="All projects">
     {
@@ -34,8 +34,9 @@ const { projects } = Astro.props
                 href={p.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="row-hover flex flex-wrap items-baseline gap-x-6 gap-y-2 px-2 py-5 fs:py-4"
+                class="row-hover relative flex flex-wrap items-baseline gap-x-6 gap-y-2 px-2 py-5 fs:py-4"
               >
+                <span class="row-arrow" aria-hidden="true">→</span>
                 {inner}
               </a>
             ) : (

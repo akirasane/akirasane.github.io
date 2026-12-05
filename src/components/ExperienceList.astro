@@ -15,7 +15,13 @@ const { rows, since } = Astro.props
   <ol class="scroll-area m-0 mt-12 list-none p-0 fs:mt-6" tabindex="0" aria-label="Experience">
     {
       rows.map((r) => (
-        <li class="reveal flex flex-wrap gap-x-12 gap-y-4 border-b border-line py-10 fs:py-8">
+        <li class="tl-row reveal relative flex flex-wrap gap-x-12 gap-y-4 border-b border-line py-10 pl-6 sm:pl-10 fs:py-8">
+          <span class="absolute bottom-0 left-0 top-0 w-px bg-line" aria-hidden="true" />
+          <span class="tl-fill absolute bottom-0 left-0 top-0 w-px bg-accent" aria-hidden="true" />
+          <span
+            class:list={['absolute -left-[0.1875rem] top-[2.8125rem] size-2 fs:top-[2.3125rem]', r.current ? 'bg-accent' : 'border border-dim bg-ink']}
+            aria-hidden="true"
+          />
           <div class:list={['w-52 flex-none font-mono text-sm', r.current ? 'text-accent' : 'text-dim']}>{r.range}</div>
           <div class="min-w-0 flex-[999_1_30rem]">
             <h3 class="display text-[clamp(2rem,3vw,2.75rem)] leading-none">{r.title}</h3>
