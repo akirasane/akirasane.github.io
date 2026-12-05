@@ -495,7 +495,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     :global(html),
     :global(body) {
       margin: 0;
-      background: var(--color-bone) !important;
+      background: #fff !important;
     }
     /* Only the sheet prints: hide the toolbar, the skip link, and Astro's dev toolbar (dev server only). */
     :global(.sr-only),
@@ -510,8 +510,10 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
       padding: 0;
       overflow: visible;
     }
+    /* White paper in print; the on-screen sheet stays bone. Layout is identical, only the colour changes. */
     .sheet {
       margin: 0;
+      background: #fff;
       box-shadow: none;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
