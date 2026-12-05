@@ -118,7 +118,7 @@ export default function Terminal({ data, setMode, activeTheme, setTheme }: Termi
       '[BOOT] Initializing Web Terminal OS v1.0.0...',
       '[BOOT] Loading oh-my-zsh framework configs...',
       '[BOOT] Loading Powerlevel10k shell theme presets...',
-      '[BOOT] Kernel version: Next.js 16.2.2 & React 19.2.4',
+      '[BOOT] Kernel version: Astro 7 & React 19',
       '[BOOT] GPU: Browser Sandbox Hardware Acceleration Active',
       '[BOOT] Matrix rain screen saver initialized.',
       '[BOOT] Theme engine loaded successfully.',

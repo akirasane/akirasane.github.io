@@ -1,0 +1,577 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-accent: var(--accent-primary);
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+/* Dark theme (default) */
+:root {
+  --bg-primary: rgb(6, 0, 16);
+  --bg-secondary: rgb(6, 0, 16);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --accent-primary: #6366f1;
+  --accent-secondary: #a78bfa;
+  --card-bg: rgba(31, 41, 55, 0.5);
+  --card-border: rgba(99, 102, 241, 0.2);
+  --terminal-shadow: 0 0 25px rgba(99, 102, 241, 0.25);
+
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Light theme overrides */
+[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f3f4f6;
+  --text-primary: #111827;
+  --text-secondary: #6b7280;
+  --accent-primary: #4f46e5;
+  --accent-secondary: #7c3aed;
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(79, 70, 229, 0.3);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* Root sizing.
+   html/body are permanently non-scrolling by design: `main` below is the
+   sole scroll container driving the section scroll-snap behavior.
+   NOTE FOR FUTURE MODALS/DIALOGS: do not lock scroll by toggling
+   `document.body.style.overflow` — body is already hidden here, so that
+   pattern will silently no-op. Lock scrolling by toggling overflow on
+   `main` instead (e.g. a `.scroll-locked` class applied to <main>). */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+/* Scroll-snap container lives on main — direct parent of sections */
+main {
+  height: 100dvh;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-snap-type: y mandatory;
+}
+
+/* main is given tabIndex={-1} in HomeClient.tsx and focused on mount so
+   Space/PageDown/Arrow keys can scroll it immediately without requiring
+   a prior click. Suppress the focus ring here (scoped to `main` only —
+   not a global outline reset) since it's a scroll host, not a control. */
+main:focus {
+  outline: none;
+}
+
+.snap-section,
+.snap-sectionfirst {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  min-height: 100vh;
+  min-height: 100dvh;
+  /* Use dynamic viewport height for mobile */
+}
+
+/* Nav clearance for section headings is handled per-section via real
+   padding-top (see each section's className), not scroll-margin-top here.
+   scroll-margin/padding only shift the *snap point*, not actual layout —
+   with content taller than one viewport (several sections scroll
+   internally), the section is effectively top-anchored regardless, so an
+   offset snap point just opens a gap that exposes a sliver of whatever
+   section precedes it. Real padding-top has no such side effect. */
+
+/* Mobile-specific fixes */
+@media (max-width: 768px) {
+
+  /* Soften snap on mobile: sections are auto-height here (see below), so
+     `mandatory` would keep fighting mid-section scrolls on tall content.
+     `proximity` only snaps when a scroll naturally settles near a
+     boundary, and never fights a scroll that stops mid-section. */
+  main {
+    scroll-snap-type: y proximity;
+  }
+
+  .snap-sectionfirst {
+    /* Hero has fixed short content (not variable-length like other
+       sections) — keep it full-screen on mobile instead of collapsing
+       to content height. */
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding-top: 5rem;
+    /* Add padding to prevent navbar overlap */
+    padding-bottom: 2rem;
+  }
+
+  .snap-section {
+    min-height: auto;
+    /* Allow sections to be their natural height on mobile */
+    padding-top: 8rem;
+    /* Add padding to prevent navbar overlap */
+    padding-bottom: 2rem;
+  }
+
+  /* About has fixed short content like the hero — keep it full-screen
+     on mobile instead of collapsing to content height. */
+  #about.snap-section {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+}
+
+/* ---------- Dark/animated redesign accents ---------- */
+
+/* Animated gradient-fill section headings, replacing flat --text-primary */
+.gradient-heading {
+  background: linear-gradient(100deg, var(--text-primary) 35%, var(--accent-secondary) 60%, #f472b6 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  background-size: 220% 100%;
+  animation: gradient-shift 10s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Ambient grid + scanline, scoped to whichever positioned container hosts it
+   (e.g. the hero's aurora layer) rather than the viewport, so it never
+   leaks fixed-position artifacts over sections below. */
+.ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ambient-bg .ambient-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 40%, transparent 90%);
+}
+.ambient-bg .ambient-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 140px;
+  background: linear-gradient(to bottom, transparent, rgba(99, 102, 241, 0.06), transparent);
+  animation: ambient-scanline-move 9s linear infinite;
+}
+@keyframes ambient-scanline-move {
+  0% { top: -140px; }
+  100% { top: 100%; }
+}
+
+/* Pulsing glow ring, for the primary contact CTA */
+.pulse-glow {
+  position: relative;
+}
+.pulse-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45);
+  animation: pulse-glow-ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes pulse-glow-ring {
+  0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(99, 102, 241, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+}
+
+/* Terminal preview widget — CSS-only typewriter, one line after another.
+   Each line's --term-w is its exact character count in `ch` (monospace,
+   so 1ch == 1 character) and its own steps() count matches, so the reveal
+   advances exactly one character per step instead of animating toward an
+   arbitrary 100% that doesn't track the actual text length. Durations are
+   a fixed 30ms/character so line length, not a shared duration, sets the
+   pace — a short line finishes quickly, a long one takes proportionally
+   longer, and the caret never sits ahead of or behind the last revealed
+   character. */
+.term-type {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid transparent;
+  width: 0;
+}
+/* Caret stays solid for the exact duration text is being typed (no blink —
+   the growing width already reads as active), then goes transparent the
+   instant that line finishes. step-end holds the "from" value for the
+   whole duration and only switches at 100%, so it doesn't fade early. */
+.term-l1 {
+  animation:
+    term-type-reveal 0.24s steps(8, end) 0.15s forwards,
+    term-caret-hide 0.24s step-end 0.15s forwards;
+}
+.term-l2 {
+  animation:
+    term-type-reveal 1.5s steps(50, end) 0.51s forwards,
+    term-caret-hide 1.5s step-end 0.51s forwards;
+}
+.term-l3 {
+  animation:
+    term-type-reveal 0.6s steps(20, end) 2.13s forwards,
+    term-caret-hide 0.6s step-end 2.13s forwards;
+}
+/* Last line: same solid-while-typing caret, but once done it starts
+   blinking forever instead of hiding — the "current" terminal line. */
+.term-l4 {
+  animation:
+    term-type-reveal 0.84s steps(28, end) 2.85s forwards,
+    term-caret-hide 0.84s step-end 2.85s forwards,
+    term-caret-blink 0.8s step-end 3.69s infinite;
+}
+@keyframes term-type-reveal {
+  from { width: 0; }
+  to { width: var(--term-w); }
+}
+@keyframes term-caret-hide {
+  from { border-color: #38bdf8; }
+  to { border-color: transparent; }
+}
+@keyframes term-caret-blink {
+  0%, 49% { border-color: #38bdf8; }
+  50%, 100% { border-color: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-heading, .ambient-scanline, .pulse-glow::after,
+  .term-l1, .term-l2, .term-l3, .term-l4 {
+    animation: none !important;
+  }
+  .term-type {
+    width: auto;
+    border-right: none;
+  }
+  /* Short fade in place of the typewriter reveal. */
+  .term-l1, .term-l2, .term-l3, .term-l4 {
+    animation: term-fade-in 0.3s ease-out both !important;
+  }
+}
+@keyframes term-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─── Glitch Intro Overlay ─────────────────────────────────────────── */
+
+.glitch-intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  transition: opacity 1.5s ease-out;
+}
+
+/* LetterGlitch fills the whole overlay */
+.glitch-intro-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ─── Sweep panels ─────────────────────────────────────────────────── */
+/*
+  Each panel starts fully HIDDEN (clip-path width 0) and sweeps inward
+  to cover its half when the --sweep class is added.
+  Left panel: clips from left edge → centre
+  Right panel: clips from right edge → centre
+*/
+
+.glitch-intro-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: rgb(6, 0, 16); /* matches --bg-primary */
+  transition: transform 1.2s cubic-bezier(0.77, 0, 0.18, 1);
+  will-change: transform;
+}
+
+/* Starts off-screen to the LEFT of viewport */
+.glitch-intro-panel-left {
+  left: 0;
+  transform: translateX(-100%);
+}
+
+/* Starts off-screen to the RIGHT of viewport */
+.glitch-intro-panel-right {
+  right: 0;
+  transform: translateX(100%);
+}
+
+/* Sweep in to cover their half */
+.glitch-intro-panel-left.glitch-intro-panel--sweep {
+  transform: translateX(0%);
+}
+
+.glitch-intro-panel-right.glitch-intro-panel--sweep {
+  transform: translateX(0%);
+}
+
+/* ─── Welcome text ─────────────────────────────────────────────────── */
+
+.glitch-intro-welcome {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.92);
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.6s ease-out;
+}
+
+.glitch-intro-welcome--visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.glitch-intro-welcome-text {
+  font-family: var(--font-sans);
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  /* Subtle glitch-style glow */
+  text-shadow:
+    0 0 30px rgba(99, 102, 241, 0.8),
+    0 0 60px rgba(167, 139, 250, 0.4),
+    0 0 120px rgba(99, 102, 241, 0.2);
+}
+
+/* ==========================================
+   TERMINAL SPECIFIC THEMES & STYLES
+   ========================================== */
+
+/* Locked to unified premium global theme. No overrides needed. */
+
+/* Cursor Blink Animation */
+.cursor-blink {
+  animation: cursor-blink-anim 1s step-end infinite;
+}
+
+@keyframes cursor-blink-anim {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* CRT Screen Scanlines */
+.crt-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scoped Font Scaling for Terminal Window */
+.terminal-window pre {
+  font-size: var(--text-sm) !important;
+}
+
+/* Terminal Glassmorphism */
+.terminal-window {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--terminal-shadow), inset 0 0 20px rgba(0, 0, 0, 0.6);
+  background: var(--card-bg);
+}
+
+/* Screen Shatter and Glitch Transitions */
+.mode-glitch-transition {
+  animation: glitch-anim 0.4s ease-out;
+}
+
+@keyframes glitch-anim {
+  0% {
+    filter: hue-rotate(0deg) contrast(1);
+    transform: scale(1);
+  }
+  20% {
+    filter: hue-rotate(90deg) contrast(1.5) skewX(2deg);
+    transform: scale(0.98);
+  }
+  40% {
+    filter: hue-rotate(180deg) contrast(2) skewX(-2deg);
+    transform: scale(1.02);
+  }
+  60% {
+    filter: hue-rotate(270deg) contrast(1.2) skewY(1deg);
+    transform: scale(0.99);
+  }
+  80% {
+    filter: hue-rotate(360deg) contrast(1.5) skewX(1deg);
+    transform: scale(1.01);
+  }
+  100% {
+    filter: hue-rotate(0deg) contrast(1);
+    transform: scale(1);
+  }
+}
+/* ---------- Large-screen scaling ----------
+   Layout and type are rem-based, so scaling the root font size scales the
+   whole page on 1080p/2K/4K instead of leaving a small column in a void. */
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+}
+@media (min-width: 2560px) {
+  html { font-size: 24px; }
+}
+@media (min-width: 3840px) {
+  html { font-size: 32px; }
+}
+
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

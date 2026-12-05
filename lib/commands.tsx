@@ -1034,7 +1034,7 @@ export const COMMANDS: Record<string, Command> = {
             </div>
             <div>
               <span className="font-bold text-[var(--accent-primary)]">Kernel: </span>
-              <span className="text-[var(--text-primary)]">Next.js 16.2.2 & React 19.2.4</span>
+              <span className="text-[var(--text-primary)]">Astro 7 & React 19</span>
             </div>
             <div>
               <span className="font-bold text-[var(--accent-primary)]">Shell: </span>

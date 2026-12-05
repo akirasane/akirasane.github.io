@@ -1,0 +1,11 @@
+---
+import Base from '@/src/layouts/Base.astro'
+import TerminalApp from '@/components/islands/TerminalApp'
+import { getPortfolioData } from '@/lib/content'
+
+const data = await getPortfolioData()
+---
+
+<Base title="Terminal — Chatkawin Taola" noindex>
+  <TerminalApp client:only="react" data={data} />
+</Base>

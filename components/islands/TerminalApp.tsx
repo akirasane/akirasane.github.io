@@ -1,21 +1,8 @@
 'use client'
 
-import { useState, useEffect, useRef, useMemo } from 'react'
-import { usePortfolioStore } from '@/lib/store'
-import Navbar from '@/components/layout/Navbar'
-import HeroSection from '@/components/sections/HeroSection'
-import AboutSection from '@/components/sections/AboutSection'
-import SkillsSection from '@/components/sections/SkillsSection'
-import ExperienceSection from '@/components/sections/ExperienceSection'
-import ProjectsSection from '@/components/sections/ProjectsSection'
-import FeaturedSection from '@/components/sections/FeaturedSection'
-import AnalystProofSection from '@/components/sections/AnalystProofSection'
-import SocialProofSection from '@/components/sections/SocialProofSection'
-import CertificationsSection from '@/components/sections/CertificationsSection'
-import ContactSection from '@/components/sections/ContactSection'
+import { useEffect, useState } from 'react'
 import Terminal from '@/components/Terminal'
-
-const MAX_FEATURED = 3
+import type { PortfolioData } from '@/lib/types'
 
 // Boot diagnostic lines — printed one by one over 3 seconds
 const BOOT_LINES = [
@@ -37,7 +24,7 @@ const BOOT_LINES = [
 
 const TOTAL_DURATION = 3000 // ms
 
-function BootScreen() {
+function BootScreen(): React.JSX.Element {
   const [visibleLines, setVisibleLines] = useState<string[]>([])
   const [progress, setProgress] = useState(0)
   const [done, setDone] = useState(false)
@@ -53,16 +40,20 @@ function BootScreen() {
 
     // Progress bar — smooth from 0→100 over TOTAL_DURATION
     const startTime = Date.now()
+    let raf = 0
     const rafLoop = () => {
       const elapsed = Date.now() - startTime
       const pct = Math.min(100, Math.round((elapsed / TOTAL_DURATION) * 100))
       setProgress(pct)
-      if (pct < 100) requestAnimationFrame(rafLoop)
+      if (pct < 100) raf = requestAnimationFrame(rafLoop)
       else setDone(true)
     }
-    requestAnimationFrame(rafLoop)
+    raf = requestAnimationFrame(rafLoop)
 
-    return () => timers.forEach(clearTimeout)
+    return () => {
+      timers.forEach(clearTimeout)
+      cancelAnimationFrame(raf)
+    }
   }, [])
 
   const barFilled = Math.round((progress / 100) * 30)
@@ -121,7 +112,7 @@ function BootScreen() {
                 animation: 'fadeSlideIn 0.15s ease-out both',
               }}
             >
-              {line || '\u00A0'}
+              {line || ' '}
             </div>
           ))}
 
@@ -169,123 +160,39 @@ function BootScreen() {
   )
 }
 
-export default function HomeClient() {
-  const { data, loading } = usePortfolioStore()
-  const [mode, setMode] = useState<'terminal' | 'gui'>('gui')
+interface TerminalAppProps {
+  data: PortfolioData
+}
+
+/** Terminal mode page: boot sequence, then the shell. `gui` navigates back to the GUI page. */
+export default function TerminalApp({ data }: TerminalAppProps): React.JSX.Element {
+  const [bootDone, setBootDone] = useState(false)
   const [activeTheme, setActiveTheme] = useState<string>('matrix')
   const [isTransitioning, setIsTransitioning] = useState(false)
-  // Keep boot screen visible for at least TOTAL_DURATION ms
-  const [bootDone, setBootDone] = useState(false)
-  const mainRef = useRef<HTMLElement>(null)
-
-  // Featured projects (max 3) get their own case-study section and are
-  // removed from the carousel. Nav only lists sections that actually render.
-  const featuredProjects = useMemo(
-    () => data.projects.filter((p) => p.featured).slice(0, MAX_FEATURED),
-    [data.projects],
-  )
-  const carouselProjects = useMemo(
-    () => data.projects.filter((p) => !featuredProjects.includes(p)),
-    [data.projects, featuredProjects],
-  )
-  const navSections = useMemo(
-    () => [
-      { id: 'hero', label: 'Home' },
-      { id: 'about', label: 'About' },
-      { id: 'skills', label: 'Skills' },
-      { id: 'experience', label: 'Experience' },
-      ...(featuredProjects.length > 0 ? [{ id: 'featured', label: 'Case Studies' }] : []),
-      ...(carouselProjects.length > 0 ? [{ id: 'projects', label: 'Projects' }] : []),
-      { id: 'certifications', label: 'Certifications' },
-      { id: 'contact', label: 'Contact' },
-    ],
-    [featuredProjects, carouselProjects],
-  )
 
   useEffect(() => {
     const t = setTimeout(() => setBootDone(true), TOTAL_DURATION)
     return () => clearTimeout(t)
   }, [])
 
-  // Focus the scroll container once GUI mode is actually showing so
-  // Space/PageDown/Arrow keys can scroll it immediately, without a prior
-  // click (html/body are overflow:hidden, so `main` must hold focus to
-  // receive default keyboard-scroll handling).
-  useEffect(() => {
-    if (mode === 'gui' && !loading) {
-      mainRef.current?.focus({ preventScroll: true })
-    }
-  }, [mode, loading])
-
-  // Dismiss the server-rendered landing splash once content can show, but keep
-  // it up for a short minimum so the animation doesn't just flash.
-  useEffect(() => {
-    if (loading && mode !== 'terminal') return
-    const MIN_SPLASH_MS = 900
-    const wait = Math.max(0, MIN_SPLASH_MS - performance.now())
-    const t = setTimeout(() => {
-      document.documentElement.dataset.ready = '1'
-    }, wait)
-    return () => clearTimeout(t)
-  }, [loading, mode])
-
-  const handleModeToggle = (newMode: 'terminal' | 'gui') => {
+  const handleModeToggle = (mode: 'terminal' | 'gui') => {
+    if (mode !== 'gui') return
     setIsTransitioning(true)
-    setTimeout(() => {
-      setMode(newMode)
-      setIsTransitioning(false)
-    }, 400)
+    setTimeout(() => window.location.assign('/'), 400)
   }
 
-  if (mode === 'terminal') {
-    // Terminal mode keeps the CLI boot sequence — show it until data is
-    // loaded AND at least TOTAL_DURATION ms have elapsed.
-    if (loading || !bootDone) {
-      return <BootScreen />
-    }
-
-    return (
-      <div
-        className={`w-screen h-screen flex flex-col bg-[var(--bg-primary)] select-none overflow-hidden ${isTransitioning ? 'mode-glitch-transition' : ''}`}
-      >
-        <Terminal
-          data={data}
-          setMode={handleModeToggle}
-          activeTheme={activeTheme}
-          setTheme={setActiveTheme}
-        />
-      </div>
-    )
-  }
-
-  // GUI mode skips the CLI boot sequence entirely — just wait for real data.
-  if (loading) {
-    return null
-  }
+  if (!bootDone) return <BootScreen />
 
   return (
-    <>
-      <Navbar sections={navSections} currentMode={mode} setMode={handleModeToggle} />
-      <main
-        ref={mainRef}
-        tabIndex={-1}
-        className={`flex-1 w-full ${isTransitioning ? 'mode-glitch-transition' : ''}`}
-      >
-        <HeroSection landing={data.landing} title={data.profile.title} />
-        <AboutSection profile={data.profile} portfolioData={data} />
-        <SkillsSection skills={data.skills} projects={data.projects} />
-        <ExperienceSection experiences={data.experiences} />
-        <FeaturedSection projects={featuredProjects} />
-        {carouselProjects.length > 0 && <ProjectsSection projects={carouselProjects} />}
-        <AnalystProofSection samples={data.analystSamples} />
-        <CertificationsSection certifications={data.certifications} />
-        <SocialProofSection
-          profile={data.profile}
-          portfolioData={data}
-          testimonials={data.testimonials}
-        />
-        <ContactSection contact={data.contact} />
-      </main>
-    </>
+    <div
+      className={`w-screen h-screen flex flex-col bg-[var(--bg-primary)] select-none overflow-hidden ${isTransitioning ? 'mode-glitch-transition' : ''}`}
+    >
+      <Terminal
+        data={data}
+        setMode={handleModeToggle}
+        activeTheme={activeTheme}
+        setTheme={setActiveTheme}
+      />
+    </div>
   )
 }

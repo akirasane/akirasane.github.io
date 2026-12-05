@@ -4,7 +4,7 @@ import BlurText from '@/components/reactbits/BlurText'
 import Magnet from '@/components/reactbits/Magnet'
 import TerminalPreview from '@/components/reactbits/TerminalPreview'
 import Aurora from '@/components/Aurora'
-import { LandingContent } from '@/lib/types'
+import type { LandingContent } from '@/lib/types'
 import { scrollToSectionId } from '@/lib/utils'
 
 const DEFAULT_TAGLINE = 'Building elegant solutions to complex problems.'

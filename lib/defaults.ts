@@ -1,4 +1,4 @@
-import { PortfolioData } from "./types";
+import type { PortfolioData } from "./types";
 
 export const STORAGE_KEY = "portfolio_data";
 
