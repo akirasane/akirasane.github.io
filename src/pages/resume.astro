@@ -329,11 +329,15 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     background: var(--color-accent);
   }
   .avatar {
+    /* Never cropped: the frame takes the photo's own proportions (fixed width, natural height,
+       capped so a very tall photo can't push the header down; if capped it shrinks, still uncropped). */
     flex: none;
-    /* Square, like the avatar upload, so the photo is shown whole (a 4:5 frame cut its sides). */
+    display: block;
     width: 28mm;
-    height: 28mm;
-    object-fit: cover;
+    height: auto;
+    max-height: 36mm;
+    object-fit: contain;
+    object-position: right bottom;
     filter: grayscale(1) contrast(1.1);
   }
 
