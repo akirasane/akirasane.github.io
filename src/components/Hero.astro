@@ -173,7 +173,12 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     height: 50%;
     background: var(--color-bone);
     color: var(--color-ink);
-    animation: 0.75s 1.5s cubic-bezier(0.8, 0, 0.2, 1) both;
+    /* Longhands: the name comes from .intro-top/.intro-bottom, and a nameless shorthand gets minified to
+       "animation: none" in production builds. */
+    animation-duration: 0.75s;
+    animation-delay: 1.5s;
+    animation-timing-function: cubic-bezier(0.8, 0, 0.2, 1);
+    animation-fill-mode: both;
   }
   .intro-top {
     top: 0;
