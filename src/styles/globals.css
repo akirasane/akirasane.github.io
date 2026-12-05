@@ -25,9 +25,20 @@ html.no-intro {
   --intro: 0s;
 }
 
+/* Fluid scale: every size is in rem, so the whole layout grows with the root size.
+   16px up to 1600px wide, then +0.75vw: 1080p ≈ 18.4px, 1440p (2K) ≈ 23.2px, 4K = 32px (cap). */
+html {
+  font-size: 100%;
+}
+@media (min-width: 1600px) {
+  html {
+    font-size: clamp(1rem, 0.75vw + 0.25rem, 2rem);
+  }
+}
+
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 64px;
+  scroll-padding-top: 4rem;
   background: var(--color-ink);
   color: var(--color-bone);
 }
@@ -45,14 +56,14 @@ a {
   text-decoration: none;
 }
 :focus-visible {
-  outline: 2px solid var(--color-accent);
-  outline-offset: 3px;
+  outline: 0.125rem solid var(--color-accent);
+  outline-offset: 0.1875rem;
 }
 
 /* ── Shared pieces ── */
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -65,7 +76,7 @@ a {
 /* Hollow letters. Stroke colour comes from --stroke (currentColor would be the transparent fill). */
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: var(--stroke-w, 2px) var(--stroke, var(--color-bone));
+  -webkit-text-stroke: var(--stroke-w, 0.125rem) var(--stroke, var(--color-bone));
 }
 .btn-lift {
   transition: transform 0.2s ease;
@@ -76,7 +87,7 @@ a {
 
 /* ── Keyframes ── */
 @keyframes k-up {
-  from { opacity: 0; transform: translateY(40px); }
+  from { opacity: 0; transform: translateY(2.5rem); }
   to { opacity: 1; transform: none; }
 }
 @keyframes k-letter {
@@ -139,7 +150,7 @@ a {
 @supports not (animation-timeline: view()) {
   html.js .reveal {
     opacity: 0;
-    transform: translateY(40px);
+    transform: translateY(2.5rem);
     transition: opacity 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   html.js .reveal.is-in {
@@ -155,7 +166,7 @@ a {
 }
 .marquee-track {
   display: inline-flex;
-  gap: 48px;
+  gap: 3rem;
   animation: k-marquee-left var(--speed, 30s) linear infinite;
 }
 .marquee-track.reverse {
@@ -169,7 +180,7 @@ a {
 .row-hover:hover {
   background: var(--color-bone);
   color: var(--color-ink);
-  padding-left: 24px;
+  padding-left: 1.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

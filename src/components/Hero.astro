@@ -16,7 +16,7 @@ const words = splitHeadline(headline)
 const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${seconds.toFixed(2)}s)`
 ---
 
-<section id="top" aria-label="Introduction" class="relative flex min-h-[calc(100svh-57px)] flex-col overflow-hidden">
+<section id="top" aria-label="Introduction" class="relative flex min-h-[calc(100svh-3.6rem)] flex-col overflow-hidden">
   <!-- Intro: counter + split curtain. Hidden on repeat visits (html.no-intro) and for reduced motion. -->
   <div class="intro" aria-hidden="true">
     <div class="intro-half intro-top">
@@ -43,7 +43,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     })()
   </script>
 
-  <div class="mx-auto flex w-full max-w-[1360px] flex-1 flex-col justify-center px-5 py-14 sm:px-10">
+  <div class="mx-auto flex w-full max-w-[85rem] flex-1 flex-col justify-center px-5 py-14 sm:px-10">
     <h1 class="display hero-title" aria-label={headline}>
       {
         words.map((word, li) => {
@@ -71,7 +71,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     </h1>
 
     <div class="mt-10 flex flex-wrap items-end justify-between gap-8">
-      <p class="enter m-0 max-w-[540px] text-lg leading-relaxed text-muted" style="--d: .8s">{intro}</p>
+      <p class="enter m-0 max-w-[33.75rem] text-lg leading-relaxed text-muted" style="--d: .8s">{intro}</p>
       <div class="flex flex-wrap gap-3">
         <a
           href="#work"
@@ -88,7 +88,7 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
   </div>
 
   <div class="enter marquee mt-14 border-y border-line bg-ink-2" style="--d: 1.1s" aria-hidden="true">
-    <div class="marquee-track display py-4 text-[32px] text-faint" style="--speed: 28s">
+    <div class="marquee-track display py-4 text-[2rem] text-faint" style="--speed: 28s">
       {
         [...ribbon, ...ribbon].map((item) => (
           <>
@@ -104,7 +104,8 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
 <style>
   .hero-title {
     margin: 0;
-    font-size: clamp(64px, 11.6vw, 168px);
+    /* Width-driven, but capped by height so short wide screens still fit the hero. */
+    font-size: clamp(3.5rem, min(16vw, 19vh), 10.5rem);
     line-height: 0.9;
     letter-spacing: -0.01em;
   }
@@ -162,16 +163,16 @@ const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${secon
     left: 0;
     right: 0;
     bottom: 0;
-    height: 4px;
+    height: 0.25rem;
     background: var(--color-accent);
     transform-origin: left;
     animation: k-grow 1.4s cubic-bezier(0.6, 0, 0.3, 1) both;
   }
   .intro-count {
     position: absolute;
-    left: 20px;
-    bottom: 8px;
-    font-size: clamp(120px, 18vw, 240px);
+    left: 1.25rem;
+    bottom: 0.5rem;
+    font-size: clamp(7.5rem, 18vw, 15rem);
     line-height: 1;
   }
 </style>

@@ -18,7 +18,7 @@ const STYLES = [
 ---
 
 <section id="stack" aria-labelledby="stack-h" class="overflow-hidden py-28">
-  <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
+  <div class="mx-auto max-w-[85rem] px-5 sm:px-10">
     <SectionHead number="06" label="Stack" aside="Tools I ship with" />
     <h2 id="stack-h" class="sr-only">Stack</h2>
   </div>
@@ -26,7 +26,7 @@ const STYLES = [
   <ul class="sr-only">
     {skills.map((c) => <li>{c.category}: {c.items.map((i) => i.name).join(', ')}</li>)}
   </ul>
-  <div class="display mt-14 flex flex-col gap-2 text-[clamp(48px,6.1vw,88px)] leading-[1.05]" aria-hidden="true">
+  <div class="display mt-14 flex flex-col gap-2 text-[clamp(3rem,6.1vw,5.5rem)] leading-[1.05]" aria-hidden="true">
     {
       skills.map((cat, i) => {
         const s = STYLES[i % STYLES.length]
@@ -34,7 +34,7 @@ const STYLES = [
         const loop = [...items, ...items]
         return (
           <div class:list={['marquee', s.cls]}>
-            <div class:list={['marquee-track', s.reverse && 'reverse']} style={`--speed: ${s.speed}s; gap: 40px`}>
+            <div class:list={['marquee-track', s.reverse && 'reverse']} style={`--speed: ${s.speed}s; gap: 2.5rem`}>
               {loop.map((name) => (
                 <>
                   <span>{name}</span>

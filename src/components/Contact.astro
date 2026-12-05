@@ -17,16 +17,16 @@ const email = /^[^\s@<>"]+@[^\s@<>"]+$/.test(contact.email) ? contact.email : ''
 ---
 
 <section id="contact" aria-labelledby="contact-h" class="overflow-hidden bg-accent text-ink">
-  <div class="mx-auto max-w-[1360px] px-5 pb-12 pt-28 sm:px-10">
+  <div class="mx-auto max-w-[85rem] px-5 pb-12 pt-28 sm:px-10">
     <SectionHead number="08" label="Contact" aside={availability} onAccent />
-    <h2 id="contact-h" class="reveal display mt-12 text-[clamp(96px,16.7vw,240px)] leading-[0.85]">
-      Let's<br />build<span class="outline-text" style="--stroke: var(--color-ink); --stroke-w: 3px">.</span>
+    <h2 id="contact-h" class="reveal display mt-12 text-[clamp(6rem,16.7vw,15rem)] leading-[0.85]">
+      Let's<br />build<span class="outline-text" style="--stroke: var(--color-ink); --stroke-w: 0.1875rem">.</span>
     </h2>
     {
       email && (
         <a
           href={`mailto:${email}`}
-          class="reveal mt-12 inline-block break-all border-b-4 border-ink text-[clamp(24px,2.8vw,40px)] font-bold"
+          class="reveal mt-12 inline-block break-all border-b-4 border-ink text-[clamp(1.5rem,2.8vw,2.5rem)] font-bold"
         >
           {email}
         </a>
