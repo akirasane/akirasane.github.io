@@ -1,0 +1,30 @@
+---
+import type { NavItem } from '@/lib/site'
+
+interface Props {
+  name: string
+  items: NavItem[]
+}
+const { name, items } = Astro.props
+---
+
+<header class="sticky top-0 z-20 border-b border-[#1f1f1f] bg-ink/80 backdrop-blur-md">
+  <div
+    class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-4 font-mono text-[13px] uppercase tracking-[0.08em] sm:px-10"
+  >
+    <a href="#top">{name}<span class="text-accent">.</span></a>
+    <nav aria-label="Sections" class="flex max-w-full gap-x-6 overflow-x-auto whitespace-nowrap [scrollbar-width:none]">
+      {
+        items.map((item) => (
+          <a
+            href={`#${item.id}`}
+            class:list={['transition-colors', item.id === 'contact' ? 'text-accent' : 'text-muted hover:text-bone']}
+          >
+            {item.label}
+            {item.id === 'contact' && ' ↗'}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>

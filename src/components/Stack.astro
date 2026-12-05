@@ -1,0 +1,50 @@
+---
+import SectionHead from './SectionHead.astro'
+import type { SkillCategory } from '@/lib/types'
+import { shortSkill } from '@/lib/site'
+
+interface Props {
+  skills: SkillCategory[]
+}
+const { skills } = Astro.props
+
+// Row styles cycle: solid, outlined (reverse), solid, accent (reverse).
+const STYLES = [
+  { cls: '', sep: '/', sepCls: 'text-accent', reverse: false, speed: 40 },
+  { cls: 'outline-text', sep: '', sepCls: '', reverse: true, speed: 46 },
+  { cls: '', sep: '/', sepCls: 'text-accent', reverse: false, speed: 36 },
+  { cls: 'text-accent', sep: '✦', sepCls: 'text-bone', reverse: true, speed: 50 },
+]
+---
+
+<section id="stack" aria-labelledby="stack-h" class="overflow-hidden py-28">
+  <div class="mx-auto max-w-[1360px] px-5 sm:px-10">
+    <SectionHead number="06" label="Stack" aside="Tools I ship with" />
+    <h2 id="stack-h" class="sr-only">Stack</h2>
+  </div>
+  <!-- Screen readers get the plain list; the marquees are decoration. -->
+  <ul class="sr-only">
+    {skills.map((c) => <li>{c.category}: {c.items.map((i) => i.name).join(', ')}</li>)}
+  </ul>
+  <div class="display mt-14 flex flex-col gap-2 text-[clamp(48px,6.1vw,88px)] leading-[1.05]" aria-hidden="true">
+    {
+      skills.map((cat, i) => {
+        const s = STYLES[i % STYLES.length]
+        const items = cat.items.map((it) => shortSkill(it.name))
+        const loop = [...items, ...items]
+        return (
+          <div class:list={['marquee', s.cls]}>
+            <div class:list={['marquee-track', s.reverse && 'reverse']} style={`--speed: ${s.speed}s; gap: 40px`}>
+              {loop.map((name) => (
+                <>
+                  <span>{name}</span>
+                  {s.sep && <span class={s.sepCls}>{s.sep}</span>}
+                </>
+              ))}
+            </div>
+          </div>
+        )
+      })
+    }
+  </div>
+</section>

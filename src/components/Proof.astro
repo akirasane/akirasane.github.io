@@ -1,0 +1,73 @@
+---
+import SectionHead from './SectionHead.astro'
+import type { Testimonial } from '@/lib/types'
+import { isThai, safeHref, type CertRow } from '@/lib/site'
+
+interface Props {
+  testimonials: Testimonial[]
+  certs: CertRow[]
+}
+const { testimonials, certs } = Astro.props
+---
+
+<section id="proof" aria-labelledby="proof-h" class="mx-auto max-w-[1360px] px-5 py-28 sm:px-10">
+  <SectionHead number="07" label="Proof" aside="Words & certificates" />
+  <h2 id="proof-h" class="sr-only">Testimonials and certifications</h2>
+
+  {
+    testimonials.length > 0 && (
+      <div class="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
+        {testimonials.map((t) => {
+          const href = safeHref(t.link)
+          const thai = isThai(t.quote)
+          return (
+            <figure class="reveal m-0">
+              <div class="display text-8xl leading-[0.6] text-accent" aria-hidden="true">
+                “
+              </div>
+              <blockquote
+                lang={thai ? 'th' : undefined}
+                class:list={['m-0 mt-4 text-[22px] leading-relaxed', thai && 'font-thai']}
+              >
+                {t.quote}
+              </blockquote>
+              <figcaption class="mono-label mt-5 text-xs text-dim">
+                {href ? <a href={href} class="underline">{t.name}</a> : t.name} — {t.role}, {t.company}
+              </figcaption>
+            </figure>
+          )
+        })}
+      </div>
+    )
+  }
+
+  {
+    certs.length > 0 && (
+      <ul class="m-0 mt-24 list-none border-t border-line p-0">
+        {certs.map((c) => {
+          const inner = (
+            <>
+              <span class="display min-w-0 flex-[999_1_340px] text-[32px]">
+                {c.name}
+                {c.href && <span aria-hidden="true"> ↗</span>}
+              </span>
+              <span class="min-w-0 flex-[1_1_240px] text-[15px]">{c.issuer}</span>
+              <span class="w-24 flex-none text-right font-mono text-[13px]">{c.date}</span>
+            </>
+          )
+          return (
+            <li class="border-b border-line">
+              {c.href ? (
+                <a href={c.href} target="_blank" rel="noopener noreferrer" class="row-hover flex flex-wrap items-baseline gap-x-6 gap-y-2 px-2 py-6">
+                  {inner}
+                </a>
+              ) : (
+                <div class="row-hover flex flex-wrap items-baseline gap-x-6 gap-y-2 px-2 py-6">{inner}</div>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+    )
+  }
+</section>

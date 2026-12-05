@@ -1,0 +1,49 @@
+---
+import SectionHead from './SectionHead.astro'
+import type { AnalystSample } from '@/lib/types'
+
+interface Props {
+  samples: AnalystSample[]
+}
+const { samples } = Astro.props
+const KIND_LABEL: Record<AnalystSample['kind'], string> = {
+  requirements: 'Requirements',
+  erd: 'Data model (ERD)',
+  flow: 'Flow',
+}
+---
+
+<section id="analysis" aria-labelledby="analysis-h" class="bg-bone text-ink">
+  <div class="mx-auto max-w-[1360px] px-5 py-28 sm:px-10">
+    <SectionHead number="03" label="How I analyze" light />
+    <h2 id="analysis-h" class="reveal display mt-12 text-[clamp(56px,6.7vw,96px)] leading-[0.95]">
+      {
+        samples.length === 3 ? (
+          <>
+            One problem.
+            <br />
+            Three artifacts<span class="text-accent">.</span>
+          </>
+        ) : (
+          <>
+            How I analyze<span class="text-accent">.</span>
+          </>
+        )
+      }
+    </h2>
+    <div class="mt-16 grid grid-cols-1 gap-6 md:grid-cols-3">
+      {
+        samples.map((s, i) => {
+          const dark = i === samples.length - 1
+          return (
+            <article class:list={['reveal border-2 border-ink p-8', dark && 'bg-ink text-bone']}>
+              <div class:list={['mono-label text-xs', dark && 'text-accent']}>{KIND_LABEL[s.kind]}</div>
+              <h3 class="mt-6 text-xl font-bold leading-snug">{s.title}</h3>
+              <p class:list={['mt-3 text-[15px] leading-relaxed', dark ? 'text-muted' : 'text-[#3d3a35]']}>{s.summary}</p>
+            </article>
+          )
+        })
+      }
+    </div>
+  </div>
+</section>

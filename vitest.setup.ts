@@ -1,6 +1,6 @@
 import '@testing-library/jest-dom'
 
-// jsdom doesn't implement window.matchMedia — required by GSAP-based React Bits components
+// jsdom does not implement window.matchMedia
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: (query: string) => ({

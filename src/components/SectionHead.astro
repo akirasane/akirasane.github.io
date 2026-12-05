@@ -1,0 +1,19 @@
+---
+interface Props {
+  number: string
+  label: string
+  aside?: string
+  /** On a light (bone) background. */
+  light?: boolean
+  /** On the accent background: full-contrast ink text. */
+  onAccent?: boolean
+}
+const { number, label, aside, light = false, onAccent = false } = Astro.props
+const textCls = onAccent ? 'text-ink' : light ? 'text-[#55514a]' : 'text-dim'
+---
+
+<div class:list={['mono-label flex justify-between gap-4', textCls]}>
+  <span>({number}) {label}</span>
+  {aside && <span class="text-right">{aside}</span>}
+</div>
+<div class:list={['reveal-rule mt-4 h-px', light || onAccent ? 'bg-ink' : 'bg-line']}></div>

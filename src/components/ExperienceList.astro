@@ -1,0 +1,29 @@
+---
+import SectionHead from './SectionHead.astro'
+import type { ExperienceRow } from '@/lib/site'
+
+interface Props {
+  rows: ExperienceRow[]
+  since: string
+}
+const { rows, since } = Astro.props
+---
+
+<section id="experience" aria-labelledby="experience-h" class="mx-auto max-w-[1360px] px-5 py-28 sm:px-10">
+  <SectionHead number="05" label="Experience" aside={`${since} → now`} />
+  <h2 id="experience-h" class="sr-only">Experience</h2>
+  <ol class="m-0 mt-12 list-none p-0">
+    {
+      rows.map((r) => (
+        <li class="reveal flex flex-wrap gap-x-12 gap-y-4 border-b border-line py-10">
+          <div class:list={['w-52 flex-none font-mono text-sm', r.current ? 'text-accent' : 'text-dim']}>{r.range}</div>
+          <div class="min-w-0 flex-[999_1_480px]">
+            <h3 class="display text-[clamp(32px,3vw,44px)] leading-none">{r.title}</h3>
+            <p class="mt-2.5 text-base">{r.company}</p>
+            {r.description && <p class="mt-2 max-w-[640px] text-[15px] leading-relaxed text-[#a8a398]">{r.description}</p>}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>

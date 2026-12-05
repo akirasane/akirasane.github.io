@@ -1,60 +1,67 @@
 ---
 import Base from '@/src/layouts/Base.astro'
-import GuiNavbar from '@/components/islands/GuiNavbar'
-import HeroSection from '@/components/sections/HeroSection'
-import AboutSection from '@/components/sections/AboutSection'
-import SkillsSection from '@/components/sections/SkillsSection'
-import ExperienceSection from '@/components/sections/ExperienceSection'
-import FeaturedSection from '@/components/sections/FeaturedSection'
-import ProjectsSection from '@/components/sections/ProjectsSection'
-import AnalystProofSection from '@/components/sections/AnalystProofSection'
-import CertificationsSection from '@/components/sections/CertificationsSection'
-import SocialProofSection from '@/components/sections/SocialProofSection'
-import ContactSection from '@/components/sections/ContactSection'
+import Header from '@/src/components/Header.astro'
+import Hero from '@/src/components/Hero.astro'
+import About from '@/src/components/About.astro'
+import Work from '@/src/components/Work.astro'
+import Analysis from '@/src/components/Analysis.astro'
+import ProjectIndex from '@/src/components/ProjectIndex.astro'
+import ExperienceList from '@/src/components/ExperienceList.astro'
+import Stack from '@/src/components/Stack.astro'
+import Proof from '@/src/components/Proof.astro'
+import Contact from '@/src/components/Contact.astro'
 import { getPortfolioData } from '@/lib/content'
-
-const MAX_FEATURED = 3
+import { certRows, experienceRows, navItems, resumeHref, splitProjects } from '@/lib/site'
 
 const data = await getPortfolioData()
+const { profile, landing } = data
 
-// Featured projects (max 3) get their own case-study section and are
-// removed from the carousel. Nav only lists sections that actually render.
-const featuredProjects = data.projects.filter((p) => p.featured).slice(0, MAX_FEATURED)
-const carouselProjects = data.projects.filter((p) => !featuredProjects.includes(p))
-const navSections = [
-  { id: 'hero', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  ...(featuredProjects.length > 0 ? [{ id: 'featured', label: 'Case Studies' }] : []),
-  ...(carouselProjects.length > 0 ? [{ id: 'projects', label: 'Projects' }] : []),
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact', label: 'Contact' },
-]
+const name = profile.name.replace(/\b\p{Ll}/gu, (c) => c.toUpperCase()) // "Chatkawin taola" → "Chatkawin Taola"
+const { featured, rest } = splitProjects(data.projects)
+const experience = experienceRows(data.experiences)
+const current = experience.find((e) => e.current)
+const firstYear = data.experiences.map((e) => e.startDate.slice(0, 4)).sort()[0] ?? ""
+const certs = certRows(data.certifications)
+const testimonials = data.testimonials ?? []
+const samples = data.analystSamples ?? []
+const availability = landing.availability?.status !== 'closed' ? landing.availability?.text : undefined
+
+const intro = `I'm ${name.split(' ')[0]}, a ${profile.title.toLowerCase()} in ${data.contact.location.split(',')[0] || 'Bangkok'}. ${landing.tagline}`
+const ribbon = [availability, profile.title, ...data.skills.map((s) => s.category)].filter(
+  (s): s is string => Boolean(s),
+)
+const headline = landing.displayName || 'Analyze. Secure. Automate.'
 ---
 
-<Base>
-  <GuiNavbar client:load sections={navSections} />
-  <!-- Every section is server-rendered to HTML; hydration only adds animation and interactivity. -->
-  <main id="main" tabindex="-1" class="flex-1 w-full">
-    <HeroSection client:load landing={data.landing} title={data.profile.title} />
-    <AboutSection client:visible profile={data.profile} portfolioData={data} />
-    <SkillsSection client:visible skills={data.skills} projects={data.projects} />
-    <ExperienceSection client:visible experiences={data.experiences} />
-    <FeaturedSection client:visible projects={featuredProjects} />
-    {carouselProjects.length > 0 && <ProjectsSection client:visible projects={carouselProjects} />}
-    <AnalystProofSection client:visible samples={data.analystSamples} />
-    <CertificationsSection client:visible certifications={data.certifications} />
-    <SocialProofSection
-      client:visible
-      profile={data.profile}
-      portfolioData={data}
-      testimonials={data.testimonials}
-    />
-    <ContactSection client:visible contact={data.contact} />
+<Base title={`${name} — ${profile.title}`} description={profile.bio}>
+  <Header name={name} items={navItems(data)} />
+  <main id="main">
+    <Hero headline={headline} intro={intro} resumeHref={resumeHref(data)} ribbon={ribbon} brand={name} />
+    <About name={name} bio={profile.bio} avatarUrl={profile.avatarUrl} role={current ? `${current.title} at ${current.company}` : ''} />
+    {featured.length > 0 && <Work projects={featured} total={data.projects.length} />}
+    {samples.length > 0 && <Analysis samples={samples} />}
+    {rest.length > 0 && <ProjectIndex projects={rest} />}
+    {experience.length > 0 && <ExperienceList rows={experience} since={firstYear} />}
+    {data.skills.length > 0 && <Stack skills={data.skills} />}
+    {(testimonials.length > 0 || certs.length > 0) && <Proof testimonials={testimonials} certs={certs} />}
+    <Contact contact={data.contact} name={name} availability={availability} />
   </main>
+
   <script>
-    // html/body don't scroll; focus <main> so Space/PageDown/arrows scroll it without a click first.
-    document.getElementById('main')?.focus({ preventScroll: true })
+    // Scroll-reveal fallback for browsers without CSS scroll-driven animations (Safari, Firefox).
+    if (!CSS.supports('animation-timeline: view()')) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in')
+              io.unobserve(e.target)
+            }
+          }
+        },
+        { rootMargin: '0px 0px -12% 0px' },
+      )
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el))
+    }
   </script>
 </Base>
