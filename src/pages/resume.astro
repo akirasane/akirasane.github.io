@@ -497,8 +497,10 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
       margin: 0;
       background: var(--color-bone) !important;
     }
-    :global(.sr-only) {
-      display: none;
+    /* Only the sheet prints: hide the toolbar, the skip link, and Astro's dev toolbar (dev server only). */
+    :global(.sr-only),
+    :global(astro-dev-toolbar) {
+      display: none !important;
     }
     .toolbar {
       display: none;
