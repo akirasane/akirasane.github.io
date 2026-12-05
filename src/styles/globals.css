@@ -227,18 +227,24 @@ a {
   animation-delay: calc(var(--intro) + var(--d, 0s));
 }
 
+/* Scroll-driven rules use longhands, never the `animation` shorthand: the build minifier (Lightning CSS)
+   folds animation-timeline into the shorthand, which Chrome rejects, dropping the whole declaration. */
 /* ── Scroll reveal ──
    Chrome/Edge: native scroll-driven animation.
    Others: a small IntersectionObserver adds .is-in (only when JS runs, so content never stays hidden). */
 @supports (animation-timeline: view()) {
   .reveal {
-    animation: k-up 1ms both;
+    animation-name: k-up;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 0% cover 28%;
   }
   .reveal-rule {
     transform-origin: left;
-    animation: k-grow 1ms both;
+    animation-name: k-grow;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 10% cover 30%;
   }
@@ -274,12 +280,16 @@ a {
     view-timeline: --head;
   }
   .ml {
-    animation: k-rise 1ms both;
+    animation-name: k-rise;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: --head;
     animation-range: entry calc(10% + var(--l, 0) * 5%) cover calc(30% + var(--l, 0) * 5%);
   }
   .num-fill {
-    animation: k-fill 1ms both;
+    animation-name: k-fill;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 50% cover 35%;
   }
@@ -288,7 +298,9 @@ a {
     view-timeline: --row;
   }
   .tl-fill {
-    animation: k-grow-y 1ms both;
+    animation-name: k-grow-y;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: --row;
     animation-range: entry 0% entry 100%;
   }
@@ -336,7 +348,10 @@ a {
     height: 2px;
     background: var(--color-accent);
     transform-origin: left;
-    animation: k-progress 1ms linear both;
+    animation-name: k-progress;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
     animation-timeline: scroll(root);
   }
   /* Hero leaving: the headline lines drift apart, the intro block lifts away. */
@@ -345,7 +360,10 @@ a {
   }
   .hero-line,
   .hero-aside {
-    animation: k-drift 1ms linear both;
+    animation-name: k-drift;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
     animation-timeline: --hero;
     animation-range: exit 0% exit 100%;
   }
@@ -354,13 +372,18 @@ a {
   }
   /* Colour panels open from an inset card to full bleed as they come in. */
   .panel {
-    animation: k-panel 1ms linear both;
+    animation-name: k-panel;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
     animation-timeline: view();
     animation-range: entry 0% entry 90%;
   }
   /* About photo: curtain wipe up with a slow zoom-out. */
   .reveal-photo {
-    animation: k-photo 1ms both;
+    animation-name: k-photo;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 10% cover 40%;
   }
@@ -389,7 +412,10 @@ a {
     background-clip: text;
     -webkit-box-decoration-break: slice;
     box-decoration-break: slice;
-    animation: k-read 1ms linear both;
+    animation-name: k-read;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
     animation-timeline: --read;
     animation-range: entry 80% cover 42%;
   }
@@ -399,7 +425,9 @@ a {
   }
   /* Index: rows slide in from the left as they enter (the page, or the inner list in full-screen mode). */
   .row-in {
-    animation: k-row-in 1ms both;
+    animation-name: k-row-in;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 0% entry 100%;
   }
@@ -408,7 +436,10 @@ a {
     view-timeline: --mq;
   }
   .stack-shift {
-    animation: k-shift 1ms linear both;
+    animation-name: k-shift;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
+    animation-timing-function: linear;
     animation-timeline: --mq;
     animation-range: cover 0% cover 100%;
   }
@@ -425,7 +456,9 @@ a {
     height: 0.25rem;
     background: currentColor;
     transform-origin: left;
-    animation: k-grow 1ms both;
+    animation-name: k-grow;
+    animation-duration: 1ms;
+    animation-fill-mode: both;
     animation-timeline: view();
     animation-range: entry 0% entry 100%;
   }
