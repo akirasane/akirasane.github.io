@@ -66,7 +66,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
           <p class="role">{profile.title}</p>
           {availability && <p class="avail"><span class="dot" aria-hidden="true"></span>{availability}</p>}
         </div>
-        <img class="avatar" src={avatar} alt="" width="320" height="400" />
+        <img class="avatar" src={avatar} alt="" width="512" height="512" />
       </header>
 
       <ul class="contact">
@@ -330,8 +330,9 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
   }
   .avatar {
     flex: none;
-    width: 24mm;
-    height: 30mm;
+    /* Square, like the avatar upload, so the photo is shown whole (a 4:5 frame cut its sides). */
+    width: 28mm;
+    height: 28mm;
     object-fit: cover;
     filter: grayscale(1) contrast(1.1);
   }
