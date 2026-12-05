@@ -27,9 +27,9 @@ const { testimonials, certs } = Astro.props
               </div>
               <blockquote
                 lang={thai ? 'th' : undefined}
-                class:list={['m-0 mt-4 text-[1.375rem] leading-relaxed fs:text-xl', thai && 'font-thai']}
+                class:list={['read m-0 mt-4 text-[1.375rem] leading-relaxed fs:text-xl', thai && 'font-thai']}
               >
-                {t.quote}
+                <span class="read-fill">{t.quote}</span>
               </blockquote>
               <figcaption class="mono-label mt-5 text-xs text-dim">
                 {href ? <a href={href} class="underline">{t.name}</a> : t.name} — {t.role}, {t.company}

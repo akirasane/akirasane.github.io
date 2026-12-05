@@ -201,6 +201,21 @@ a {
   from { clip-path: inset(100% 0 0 0); transform: scale(1.15); }
   to { clip-path: inset(0 0 0 0); transform: none; }
 }
+@keyframes k-read {
+  to { background-size: 100% 100%, 100% 100%; }
+}
+@keyframes k-deal {
+  from { opacity: 0; transform: translateY(6rem) rotate(calc((var(--i, 0) - 1) * 6deg)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes k-row-in {
+  from { opacity: 0; transform: translateX(-3rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes k-shift {
+  from { transform: translateX(calc(-12vw - var(--dir, 1) * 8vw)); }
+  to { transform: translateX(calc(-12vw + var(--dir, 1) * 8vw)); }
+}
 @keyframes k-marquee-left {
   to { transform: translateX(-50%); }
 }
@@ -357,6 +372,68 @@ a {
     animation-range: entry calc(var(--i, 0) * 12%) entry calc(60% + var(--i, 0) * 12%);
   }
 }
+@supports (animation-timeline: view()) {
+  /* Read-along: text lights up from dim to full, line by line, as it scrolls through the screen.
+     The inline span's background runs across all its lines as one strip (box-decoration-break: slice). */
+  .read {
+    view-timeline: --read;
+  }
+  .read-fill {
+    color: transparent;
+    background-image:
+      linear-gradient(var(--read-c, var(--color-bone)), var(--read-c, var(--color-bone))),
+      linear-gradient(
+        color-mix(in srgb, var(--read-c, var(--color-bone)) 25%, transparent),
+        color-mix(in srgb, var(--read-c, var(--color-bone)) 25%, transparent)
+      );
+    background-size: 0% 100%, 100% 100%;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-box-decoration-break: slice;
+    box-decoration-break: slice;
+    animation: k-read 1ms linear both;
+    animation-timeline: --read;
+    animation-range: entry 80% cover 42%;
+  }
+  /* Analysis: the three cards are dealt in, fanned, then straightened. */
+  .reveal.deal {
+    animation-name: k-deal;
+  }
+  /* Index: rows slide in from the left as they enter (the page, or the inner list in full-screen mode). */
+  .row-in {
+    animation: k-row-in 1ms both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+  /* Stack: rows drift sideways with the scroll (alternating), on top of their own loop. */
+  .marquee:has(.stack-shift) {
+    view-timeline: --mq;
+  }
+  .stack-shift {
+    animation: k-shift 1ms linear both;
+    animation-timeline: --mq;
+    animation-range: cover 0% cover 100%;
+  }
+  /* Contact: the email underline draws in. */
+  .draw-line {
+    border-bottom-color: transparent;
+  }
+  .draw-line::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.25rem;
+    height: 0.25rem;
+    background: currentColor;
+    transform-origin: left;
+    animation: k-grow 1ms both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+
 @supports not (animation-timeline: view()) {
   html.js .reveal.stagger {
     transition-delay: calc(var(--i, 0) * 0.12s);

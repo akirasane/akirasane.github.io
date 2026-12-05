@@ -45,8 +45,8 @@ const principles = [
         <span class="ml" style="--l: 7.2"><span class="outline-text">every</span></span>{' '}
         <span class="ml" style="--l: 7.6"><span class="outline-text">decision.</span></span>
       </h2>
-      <p class="m-0 mt-8 max-w-[40rem] text-lg leading-relaxed text-muted fs:mt-6 fs:text-base">
-        {bio} {role && `Currently: ${role}.`}
+      <p style="--read-c: var(--color-muted)" class="read m-0 mt-8 max-w-[40rem] text-lg leading-relaxed text-muted fs:mt-6 fs:text-base">
+        <span class="read-fill">{bio} {role && `Currently: ${role}.`}</span>
       </p>
     </div>
     <!-- The photo keeps its own proportions (no crop); on full-screen desktop its height is capped to fit. -->

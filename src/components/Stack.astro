@@ -34,13 +34,15 @@ const STYLES = [
         const loop = [...items, ...items]
         return (
           <div class:list={['marquee', s.cls]}>
-            <div class:list={['marquee-track', s.reverse && 'reverse']} style={`--speed: ${s.speed}s; gap: 2.5rem`}>
-              {loop.map((name) => (
-                <>
-                  <span>{name}</span>
-                  {s.sep && <span class={s.sepCls}>{s.sep}</span>}
-                </>
-              ))}
+            <div class="stack-shift" style={`--dir: ${i % 2 ? 1 : -1}`}>
+              <div class:list={['marquee-track', s.reverse && 'reverse']} style={`--speed: ${s.speed}s; gap: 2.5rem`}>
+                {loop.map((name) => (
+                  <>
+                    <span>{name}</span>
+                    {s.sep && <span class={s.sepCls}>{s.sep}</span>}
+                  </>
+                ))}
+              </div>
             </div>
           </div>
         )
