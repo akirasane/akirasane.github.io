@@ -29,7 +29,7 @@ html.no-intro {
    `fs:` = a desktop screen big enough for one section per screen (≥1200px wide, ≥640px tall).
    There every section fills the viewport under the sticky header. Scrolling stays free (no snap),
    so the scroll-linked motion follows the scroll. Phones and tablets keep content-height sections.
-   Keep this media query identical in all three places (here twice, and in the section-recede block). */
+   Keep the two media queries below identical. */
 @custom-variant fs (@media (min-width: 75rem) and (min-height: 40rem));
 :root {
   --header-h: 3.25rem;
@@ -189,9 +189,6 @@ a {
 }
 @keyframes k-lift-out {
   to { transform: translateY(-4rem); opacity: 0; }
-}
-@keyframes k-recede {
-  to { transform: scale(0.9); opacity: 0.15; }
 }
 @keyframes k-panel {
   from { clip-path: inset(4rem 4% 0 4% round 2rem); }
@@ -482,22 +479,6 @@ a {
   .row-hover:hover .row-arrow {
     opacity: 1;
     transform: translate(0.25rem, -50%);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  @media (min-width: 75rem) and (min-height: 40rem) {
-    main > section:not(#top) {
-      transform-origin: 50% 100%;
-      animation: k-recede 1ms linear both;
-      animation-timeline: view();
-      animation-range: exit 0% exit 100%;
-    }
-    main > section.panel {
-      animation: k-panel 1ms linear both, k-recede 1ms linear both;
-      animation-timeline: view(), view();
-      animation-range: entry 0% entry 90%, exit 0% exit 100%;
-    }
   }
 }
 
