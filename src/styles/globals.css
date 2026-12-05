@@ -25,6 +25,33 @@ html.no-intro {
   --intro: 0s;
 }
 
+/* ── Full-screen sections ──
+   `fs:` = a desktop screen big enough for one section per screen (≥1200px wide, ≥640px tall).
+   There every section fills the viewport under the sticky header and scrolling snaps
+   section by section. Phones and tablets keep normal scrolling.
+   Keep the two media queries below identical. */
+@custom-variant fs (@media (min-width: 75rem) and (min-height: 40rem));
+:root {
+  --header-h: 3.25rem;
+}
+@media (min-width: 75rem) and (min-height: 40rem) {
+  /* :root (not html) so these win over the plain html rules further down.
+     Same width scale, but also capped by height (1.78vh = 16px at 900px tall),
+     so short laptop screens (768px) shrink everything a little and each section still fits. */
+  :root {
+    font-size: clamp(14px, min(max(16px, 0.75vw + 4px), 1.78vh), 32px);
+    scroll-snap-type: y mandatory;
+    scroll-padding-top: var(--header-h);
+  }
+  main > section {
+    min-height: calc(100svh - var(--header-h));
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 /* Fluid scale: every size is in rem, so the whole layout grows with the root size.
    16px up to 1600px wide, then +0.75vw: 1080p ≈ 18.4px, 1440p (2K) ≈ 23.2px, 4K = 32px (cap). */
 html {

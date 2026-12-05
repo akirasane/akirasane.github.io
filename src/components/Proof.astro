@@ -10,13 +10,13 @@ interface Props {
 const { testimonials, certs } = Astro.props
 ---
 
-<section id="proof" aria-labelledby="proof-h" class="mx-auto max-w-[85rem] px-5 py-28 sm:px-10">
+<section id="proof" aria-labelledby="proof-h" class="mx-auto w-full max-w-[85rem] px-5 py-28 sm:px-10 fs:py-12">
   <SectionHead number="07" label="Proof" aside="Words & certificates" />
   <h2 id="proof-h" class="sr-only">Testimonials and certifications</h2>
 
   {
     testimonials.length > 0 && (
-      <div class="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2">
+      <div class="mt-16 grid grid-cols-1 gap-12 md:grid-cols-2 fs:mt-10">
         {testimonials.map((t) => {
           const href = safeHref(t.link)
           const thai = isThai(t.quote)
@@ -27,7 +27,7 @@ const { testimonials, certs } = Astro.props
               </div>
               <blockquote
                 lang={thai ? 'th' : undefined}
-                class:list={['m-0 mt-4 text-[1.375rem] leading-relaxed', thai && 'font-thai']}
+                class:list={['m-0 mt-4 text-[1.375rem] leading-relaxed fs:text-xl', thai && 'font-thai']}
               >
                 {t.quote}
               </blockquote>
@@ -43,7 +43,7 @@ const { testimonials, certs } = Astro.props
 
   {
     certs.length > 0 && (
-      <ul class="m-0 mt-24 list-none border-t border-line p-0">
+      <ul class="m-0 mt-24 list-none border-t border-line p-0 fs:mt-12">
         {certs.map((c) => {
           const inner = (
             <>

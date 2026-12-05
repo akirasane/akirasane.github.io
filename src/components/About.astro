@@ -19,14 +19,14 @@ const principles = [
 ]
 ---
 
-<section id="about" aria-labelledby="about-h" class="mx-auto max-w-[85rem] px-5 pb-28 pt-32 sm:px-10 lg:pt-40">
+<section id="about" aria-labelledby="about-h" class="mx-auto w-full max-w-[85rem] px-5 pb-28 pt-32 sm:px-10 fs:py-12">
   <SectionHead number="01" label="About" aside="Requirements first" />
-  <div class="mt-16 flex flex-wrap items-start gap-16">
-    <h2 id="about-h" class="reveal display m-0 min-w-0 flex-[999_1_35rem] text-[clamp(3rem,6.1vw,5.5rem)] leading-[0.95]">
+  <div class="mt-16 flex flex-wrap items-start gap-16 fs:mt-10 fs:flex-nowrap fs:gap-12">
+    <h2 id="about-h" class="reveal display m-0 min-w-0 flex-[999_1_35rem] text-[clamp(3rem,6.1vw,5.5rem)] leading-[0.95] fs:text-[min(4.6vw,8vh)]">
       I ask until the requirement is <span class="text-accent">clear</span> — then I build it so the next team can{' '}
       <span class="outline-text">trace every decision.</span>
     </h2>
-    <div class="reveal flex min-w-0 max-w-[28rem] flex-[1_1_18.75rem] flex-col gap-6">
+    <div class="reveal flex min-w-0 max-w-[28rem] flex-[1_1_18.75rem] flex-col gap-6 fs:max-w-[26rem] fs:gap-5">
       <img
         src={avatar}
         alt={name}
@@ -34,16 +34,16 @@ const principles = [
         height="1000"
         loading="lazy"
         decoding="async"
-        class="aspect-[4/5] w-full object-cover grayscale contrast-110"
+        class="aspect-[4/5] w-full object-cover grayscale contrast-110 fs:aspect-[4/3] fs:object-[center_25%]"
       />
-      <p class="m-0 text-[1.0625rem] leading-relaxed text-muted">{bio} {role && `Currently: ${role}.`}</p>
+      <p class="m-0 text-[1.0625rem] leading-relaxed text-muted fs:text-[0.9375rem]">{bio} {role && `Currently: ${role}.`}</p>
     </div>
   </div>
-  <div class="mt-24 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3">
+  <div class="mt-24 grid grid-cols-1 gap-px border border-line bg-line md:grid-cols-3 fs:mt-10">
     {
       principles.map((p, i) => (
-        <div class="reveal bg-ink p-8">
-          <div class="display text-5xl text-accent">{String(i + 1).padStart(2, '0')}</div>
+        <div class="reveal bg-ink p-8 fs:p-6">
+          <div class="display text-5xl text-accent fs:text-4xl">{String(i + 1).padStart(2, '0')}</div>
           <h3 class="mt-4 text-xl font-bold">{p.title}</h3>
           <p class="mt-2 text-[0.9375rem] leading-relaxed text-[#a8a398]">{p.text}</p>
         </div>

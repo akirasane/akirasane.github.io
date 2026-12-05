@@ -16,7 +16,7 @@ const words = splitHeadline(headline)
 const delay = (seconds: number) => `animation-delay: calc(var(--intro) + ${seconds.toFixed(2)}s)`
 ---
 
-<section id="top" aria-label="Introduction" class="relative flex min-h-[calc(100svh-3.6rem)] flex-col overflow-hidden">
+<section id="top" aria-label="Introduction" class="relative flex min-h-[calc(100svh-var(--header-h))] flex-col overflow-hidden">
   <!-- Intro: counter + split curtain. Hidden on repeat visits (html.no-intro) and for reduced motion. -->
   <div class="intro" aria-hidden="true">
     <div class="intro-half intro-top">
