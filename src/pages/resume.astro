@@ -497,13 +497,12 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
       margin: 0;
       background: #fff !important;
     }
-    /* Only the sheet prints: hide the toolbar, the skip link, and Astro's dev toolbar (dev server only). */
-    :global(.sr-only),
-    :global(astro-dev-toolbar) {
-      display: none !important;
-    }
+    /* Only the sheet prints. Hide every other child of <body> (page toolbar, skip link, Astro's dev
+       toolbar, anything an extension injects), not just the ones we know about. */
+    :global(body > :not(main)),
+    :global(astro-dev-toolbar),
     .toolbar {
-      display: none;
+      display: none !important;
     }
     .stage {
       zoom: 1 !important; /* the window-fit zoom is screen only */
