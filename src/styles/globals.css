@@ -50,6 +50,32 @@ html.no-intro {
     flex-direction: column;
     justify-content: center;
   }
+  /* Sections with long lists keep their heading in place and scroll the list inside
+     (.scroll-area). At the list's end the wheel carries on to the next section. */
+  main > section.scroll-section {
+    height: calc(100svh - var(--header-h));
+    justify-content: flex-start;
+  }
+  .scroll-section > .scroll-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 3rem;
+    /* Fade the bottom edge so it reads as "more below"; the padding lets the last row scroll clear of it. */
+    mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
+  }
+}
+
+/* ── Scrollbars: ink track, accent thumb (page); quieter thumb inside sections ── */
+html {
+  scrollbar-color: var(--color-accent) var(--color-ink);
+}
+.scroll-area {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-faint) transparent;
+}
+.scroll-area:hover {
+  scrollbar-color: var(--color-accent) transparent;
 }
 
 /* Fluid scale: every size is in rem, so the whole layout grows with the root size.
