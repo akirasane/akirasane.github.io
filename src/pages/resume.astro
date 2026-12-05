@@ -37,7 +37,7 @@ const skills = data.skills.filter((c) => c.items.length > 0)
 const updated = formatMonth(new Date().toISOString())
 
 // Section numbers follow the order they render in, skipping empty ones.
-const order = ['Profile', 'Experience', 'Selected work', 'Skills', 'Certifications'].filter(
+const order = ['Profile', 'Experience', 'Skills', 'Certifications', 'Selected work'].filter(
   (s) =>
     (s === 'Profile' && profile.bio) ||
     (s === 'Experience' && experience.length) ||
@@ -57,6 +57,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
 
   <main id="main" class="stage">
     <article class="sheet" aria-label={`Résumé of ${name}`}>
+      <div class="fit">
       <header class="head">
         <div class="min-w-0">
           <h1 class="name">
@@ -110,26 +111,6 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
               </section>
             )
           }
-
-          {
-            featured.length > 0 && (
-              <section class="block">
-                <h2 class="label"><span>{num('Selected work')}</span> Selected work</h2>
-                <ol class="list">
-                  {featured.map((p) => (
-                    <li class="job">
-                      <h3 class="proj-title">
-                        {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗</a> : p.name}
-                      </h3>
-                      {p.tagline && <p class="company">{p.tagline}</p>}
-                      <p class="text">{p.description}</p>
-                      <p class="stack">{p.stack}</p>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )
-          }
         </div>
 
         <aside class="min-w-0">
@@ -169,41 +150,78 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
         </aside>
       </div>
 
+      {
+        featured.length > 0 && (
+          <section class="block">
+            <h2 class="label"><span>{num('Selected work')}</span> Selected work</h2>
+            <ol class="list work">
+              {featured.map((p) => (
+                <li>
+                  <h3 class="proj-title">
+                    {p.href ? <a href={p.href} target="_blank" rel="noopener noreferrer">{p.name} ↗</a> : p.name}
+                  </h3>
+                  {p.tagline && <p class="company">{p.tagline}</p>}
+                  <p class="text">{p.description}</p>
+                  <p class="stack">{p.stack}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
+
       <footer class="foot">
         <span>akirasane.github.io</span>
         <span>Updated {updated}</span>
       </footer>
+      </div>
     </article>
   </main>
 
   <script is:inline>
-    // Print: if the sheet is taller than one A4 page, zoom it down to fit. `zoom` (unlike a transform)
-    // shrinks the layout box too, so the browser really prints a single page.
+    // The sheet is always exactly A4 (210 x 297mm), on screen and in print.
+    // 1. fit(): if the content is taller than the sheet, zoom it down once. The same zoom is used
+    //    on screen and in print, so the preview matches the printout 1:1.
+    // 2. view(): scale the whole stage to the window (phones, big screens). Screen only; print uses 1.
     ;(function () {
-      var MM = 96 / 25.4 // px per mm at 96dpi
+      var stage = document.querySelector('.stage')
       var sheet = document.querySelector('.sheet')
-      if (!sheet) return
-      function reset() {
-        sheet.style.zoom = ''
-        sheet.style.width = ''
-        sheet.style.minHeight = ''
-      }
-      window.addEventListener('beforeprint', function () {
-        reset()
-        var h = sheet.scrollHeight
-        if (h <= 297 * MM) return
-        var s = (297 * MM) / h
-        // Widen by 1/s so the zoomed sheet still spans 210mm; text reflows shorter, so refine twice.
-        for (var i = 0; i < 2; i++) {
-          sheet.style.width = 210 / s + 'mm'
-          sheet.style.minHeight = 297 / s + 'mm'
-          s = Math.min(s, (297 * MM) / sheet.scrollHeight)
+      var fit = document.querySelector('.fit')
+      if (!stage || !sheet || !fit) return
+
+      function fitContent() {
+        stage.style.zoom = '' // measure at 1:1
+        fit.style.zoom = ''
+        fit.style.width = ''
+        fit.style.minHeight = ''
+        var cs = getComputedStyle(sheet)
+        var avail = sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+        var width = fit.clientWidth
+        var s = 1
+        // scrollHeight is the unzoomed height at the current width; zoomed it is scrollHeight * s.
+        for (var i = 0; i < 4 && fit.scrollHeight * s > avail + 0.5; i++) {
+          s = (avail / fit.scrollHeight) * 0.995
+          // Widen by 1/s so the zoomed content still spans the sheet; text reflows shorter, so measure again.
+          fit.style.width = width / s + 'px'
         }
-        sheet.style.width = 210 / s + 'mm'
-        sheet.style.minHeight = 297 / s - 0.5 + 'mm'
-        sheet.style.zoom = s.toFixed(4)
-      })
-      window.addEventListener('afterprint', reset)
+        if (s < 1) {
+          fit.style.minHeight = avail / s + 'px'
+          fit.style.zoom = s.toFixed(4)
+        }
+        view()
+      }
+
+      function view() {
+        var w = sheet.offsetWidth + 32
+        var h = sheet.offsetHeight + 120
+        // Fit the width on small screens; on tall screens grow so the whole page shows.
+        var z = Math.min(window.innerWidth / w, Math.max(1, window.innerHeight / h))
+        stage.style.zoom = Math.abs(z - 1) < 0.01 ? '' : z.toFixed(4)
+      }
+
+      fitContent()
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitContent)
+      window.addEventListener('resize', view)
     })()
   </script>
 </Base>
@@ -243,15 +261,16 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
 
   .stage {
     padding: 40px 16px 80px;
+    overflow-x: auto; /* no-JS fallback on narrow screens */
   }
+  /* Exactly one A4 page, always. Content that is too long is zoomed down by the script, never cut. */
   .sheet {
     box-sizing: border-box;
     width: 210mm;
-    min-height: 297mm;
+    height: 297mm;
     margin: 0 auto;
-    padding: 14mm 15mm 10mm;
-    display: flex;
-    flex-direction: column;
+    padding: 12mm 14mm 8mm;
+    overflow: hidden;
     background: var(--color-bone);
     color: var(--color-ink);
     font-family: var(--font-sans);
@@ -259,11 +278,10 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     line-height: 1.45;
     box-shadow: 0 30px 80px rgb(0 0 0 / 0.5);
   }
-  @media (min-width: 1700px) {
-    .sheet { zoom: 1.25; }
-  }
-  @media (min-width: 2400px) {
-    .sheet { zoom: 1.7; }
+  .fit {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
   }
   .sheet a:hover {
     color: var(--color-accent);
@@ -282,13 +300,13 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     margin: 0;
     font-family: var(--font-display);
     font-weight: 400;
-    font-size: 46pt;
+    font-size: 40pt;
     line-height: 0.88;
     text-transform: uppercase;
     letter-spacing: -0.005em;
   }
   .role {
-    margin: 4mm 0 0;
+    margin: 3mm 0 0;
     font-family: var(--font-mono);
     font-size: 8.5pt;
     letter-spacing: 0.1em;
@@ -312,15 +330,15 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
   }
   .avatar {
     flex: none;
-    width: 27mm;
-    height: 34mm;
+    width: 24mm;
+    height: 30mm;
     object-fit: cover;
     filter: grayscale(1) contrast(1.1);
   }
 
   .contact {
-    margin: 6mm 0 0;
-    padding: 2.5mm 0;
+    margin: 5mm 0 0;
+    padding: 2mm 0;
     list-style: none;
     display: flex;
     flex-wrap: wrap;
@@ -338,10 +356,10 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
   }
 
   .block {
-    margin-top: 6mm;
+    margin-top: 4.5mm;
   }
   .label {
-    margin: 0 0 3mm;
+    margin: 0 0 2.5mm;
     display: flex;
     align-items: center;
     gap: 2mm;
@@ -377,10 +395,15 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     padding: 0;
     list-style: none;
   }
+  .work {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6mm;
+  }
   .job + .job,
   .cert + .cert {
-    margin-top: 3.5mm;
-    padding-top: 3.5mm;
+    margin-top: 2.8mm;
+    padding-top: 2.8mm;
     border-top: 1px solid rgb(11 11 11 / 0.15);
   }
   .date {
@@ -464,42 +487,6 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     color: #55514a;
   }
 
-  /* Phones: the sheet becomes a normal page. Print always uses the A4 layout. */
-  @media screen and (max-width: 840px) {
-    .stage {
-      padding: 0;
-    }
-    .sheet {
-      width: auto;
-      min-height: 0;
-      padding: 28px 20px;
-      box-shadow: none;
-      font-size: 14px;
-    }
-    .name {
-      font-size: 56px;
-    }
-    .avatar {
-      width: 80px;
-      height: 100px;
-    }
-    .cols {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 0;
-    }
-    .text,
-    .company,
-    .skills dd,
-    .cert-name,
-    .contact {
-      font-size: 13px;
-    }
-    .job-title,
-    .proj-title {
-      font-size: 20px;
-    }
-  }
-
   @page {
     size: A4;
     margin: 0;
@@ -507,8 +494,8 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
   @media print {
     :global(html),
     :global(body) {
-      background: #fff !important;
-      overflow: hidden;
+      margin: 0;
+      background: var(--color-bone) !important;
     }
     :global(.sr-only) {
       display: none;
@@ -517,17 +504,15 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
       display: none;
     }
     .stage {
+      zoom: 1 !important; /* the window-fit zoom is screen only */
       padding: 0;
+      overflow: visible;
     }
     .sheet {
       margin: 0;
       box-shadow: none;
-      background: #fff;
       print-color-adjust: exact;
       -webkit-print-color-adjust: exact;
-    }
-    .sheet a[href]::after {
-      content: none;
     }
   }
 </style>
