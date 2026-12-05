@@ -33,6 +33,14 @@ export function shortUrl(url: string): string {
   return url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')
 }
 
+/** Shortens text to at most `max` characters at a word boundary, with an ellipsis (for meta descriptions). */
+export function clip(text: string, max = 160): string {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  return cut.slice(0, cut.lastIndexOf(' ') > 0 ? cut.lastIndexOf(' ') : cut.length).replace(/[,.;:—-]+$/, '') + '…'
+}
+
 /** A link usable as href: safe, non-empty. */
 export function safeHref(url: string | undefined): string | null {
   return url && isSafeUrl(url) ? url : null

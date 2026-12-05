@@ -5,6 +5,9 @@ import '@fontsource-variable/jetbrains-mono'
 import '@fontsource/ibm-plex-sans-thai/400.css'
 import '@fontsource/ibm-plex-sans-thai/500.css'
 import '@/src/styles/globals.css'
+// First-screen fonts (hero headline + intro text): preloaded so they don't arrive late.
+import antonUrl from '@fontsource/anton/files/anton-latin-400-normal.woff2?url'
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
 
 interface Props {
   title?: string
@@ -13,13 +16,15 @@ interface Props {
   /** false on pages without the hero intro, so visiting them doesn't mark the intro as seen. */
   intro?: boolean
   noindex?: boolean
+  /** schema.org structured data, rendered as JSON-LD. */
+  jsonLd?: Record<string, unknown>
 }
 
 const defaultTitle = 'Chatkawin Taola — Full Stack Developer & System Analyst'
 const defaultDescription =
   'Passionate developer with experience building scalable web applications and analyzing complex business requirements.'
 
-const { title = defaultTitle, description = defaultDescription, image = '/img/avatar.jpg', intro = true, noindex = false } = Astro.props
+const { title = defaultTitle, description = defaultDescription, image = '/img/avatar.jpg', intro = true, noindex = false, jsonLd } = Astro.props
 const canonical = new URL(Astro.url.pathname, Astro.site)
 const ogImage = new URL(image, Astro.site)
 ---
@@ -34,6 +39,8 @@ const ogImage = new URL(image, Astro.site)
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={antonUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
@@ -42,7 +49,8 @@ const ogImage = new URL(image, Astro.site)
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:site_name" content="Chatkawin Taola" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
@@ -50,11 +58,17 @@ const ogImage = new URL(image, Astro.site)
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Runs before first paint: marks JS as available and plays the intro once per browser session. -->
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+
+    <!-- Runs before first paint: marks JS as available, applies a remembered "pause motion" choice,
+         and plays the intro once per browser session. -->
     <script is:inline data-intro={intro ? '1' : ''}>
       (function () {
         var root = document.documentElement
         root.classList.add('js')
+        try {
+          if (localStorage.getItem('motion') === 'off') root.classList.add('reduce-motion', 'no-intro')
+        } catch (e) {}
         if (!document.currentScript.dataset.intro) return
         try {
           if (sessionStorage.getItem('intro-seen')) root.classList.add('no-intro')

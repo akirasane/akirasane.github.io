@@ -43,7 +43,12 @@ const email = safeEmail(contact.email)
         }
       </nav>
       <span>© {new Date().getFullYear()} {name}</span>
-      <a href="#top" class="inline-flex min-h-11 items-center hover:underline">Back to top ↑</a>
+      <span class="flex flex-wrap gap-x-6">
+        <button type="button" data-motion-toggle class="inline-flex min-h-11 items-center uppercase tracking-[0.1em] hover:underline">
+          Pause motion
+        </button>
+        <a href="#top" class="inline-flex min-h-11 items-center hover:underline">Back to top ↑</a>
+      </span>
     </div>
   </div>
 </section>

@@ -49,11 +49,11 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
 ---
 
 <Base title={`Résumé — ${name}`} description={`Résumé of ${name}, ${profile.title}.`} intro={false} noindex>
-  <div class="toolbar mono-label">
+  <nav aria-label="Résumé" class="toolbar mono-label">
     <a href="/" class="hover:text-bone">← Portfolio</a>
     <span class="hidden text-dim sm:inline">Résumé · {name}</span>
     <button type="button" class="print-btn" onclick="window.print()">Print / Save PDF</button>
-  </div>
+  </nav>
 
   <main id="main" class="stage">
     <article class="sheet" aria-label={`Résumé of ${name}`}>
@@ -113,7 +113,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
           }
         </div>
 
-        <aside class="min-w-0">
+        <div class="min-w-0">
           {
             skills.length > 0 && (
               <section class="block">
@@ -147,7 +147,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
               </section>
             )
           }
-        </aside>
+        </div>
       </div>
 
       {
@@ -265,6 +265,8 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
   }
   /* Exactly one A4 page, always. Content that is too long is zoomed down by the script, never cut. */
   .sheet {
+    /* Accent for text on the light sheet: the bright accent is only 2.6:1 on bone (fills and rules keep it). */
+    --accent-ink: #b03c0c;
     box-sizing: border-box;
     width: 210mm;
     height: 297mm;
@@ -284,10 +286,10 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     min-height: 100%;
   }
   .sheet a:hover {
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .accent {
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
 
   .head {
@@ -375,7 +377,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     text-transform: uppercase;
   }
   .label span {
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .label::after {
     content: '';
@@ -419,7 +421,7 @@ const num = (label: string) => `(${String(order.indexOf(label) + 1).padStart(2, 
     color: #55514a;
   }
   .date.accent {
-    color: var(--color-accent);
+    color: var(--accent-ink);
   }
   .job-title,
   .proj-title {

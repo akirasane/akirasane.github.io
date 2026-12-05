@@ -11,7 +11,7 @@ import Stack from '@/src/components/Stack.astro'
 import Proof from '@/src/components/Proof.astro'
 import Contact from '@/src/components/Contact.astro'
 import { getPortfolioData } from '@/lib/content'
-import { certRows, displayName, experienceRows, navItems, resumeHref, splitProjects } from '@/lib/site'
+import { certRows, clip, displayName, experienceRows, navItems, resumeHref, safeHref, splitProjects } from '@/lib/site'
 
 const data = await getPortfolioData()
 const { profile, landing } = data
@@ -31,9 +31,25 @@ const ribbon = [availability, profile.title, ...data.skills.map((s) => s.categor
   (s): s is string => Boolean(s),
 )
 const headline = landing.displayName || 'Analyze. Secure. Automate.'
+
+const avatar = safeHref(profile.avatarUrl)
+const site = Astro.site?.href ?? 'https://akirasane.github.io/'
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name,
+  jobTitle: profile.title,
+  description: clip(profile.bio, 300),
+  url: site,
+  ...(avatar && { image: avatar }),
+  ...(data.contact.location && { address: { '@type': 'PostalAddress', addressLocality: data.contact.location } }),
+  ...(current && { worksFor: { '@type': 'Organization', name: current.company } }),
+  sameAs: Object.values(data.contact.social).map((u) => safeHref(u)).filter(Boolean),
+  knowsAbout: data.skills.flatMap((c) => c.items.map((i) => i.name)).slice(0, 25),
+}
 ---
 
-<Base title={`${name} — ${profile.title}`} description={profile.bio}>
+<Base title={`${name} — ${profile.title}`} description={clip(profile.bio)} image={avatar ?? undefined} jsonLd={jsonLd}>
   <Header name={name} items={navItems(data)} />
   <main id="main">
     <Hero headline={headline} intro={intro} resumeHref={resumeHref(data)} ribbon={ribbon} brand={name} availability={availability} />
@@ -64,9 +80,25 @@ const headline = landing.displayName || 'Analyze. Secure. Automate.'
       document.querySelectorAll('.reveal, .reveal-lines').forEach((el) => io.observe(el))
     }
 
+    // "Pause motion" button (footer): stops every animation, remembered across visits.
+    const root = document.documentElement
+    const toggle = document.querySelector<HTMLButtonElement>('[data-motion-toggle]')
+    const label = () => {
+      if (toggle) toggle.textContent = root.classList.contains('reduce-motion') ? 'Resume motion' : 'Pause motion'
+    }
+    label()
+    toggle?.addEventListener('click', () => {
+      const off = root.classList.toggle('reduce-motion')
+      try {
+        if (off) localStorage.setItem('motion', 'off')
+        else localStorage.removeItem('motion')
+      } catch {}
+      label()
+    })
+
     // Marquees speed up while the page scrolls (up to 4x), then ease back to normal.
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let anims: Animation[] | null = null
+      let anims: Animation[] = []
       let boost = 1
       let rate = 1
       let lastY = scrollY
@@ -76,7 +108,7 @@ const headline = landing.displayName || 'Analyze. Secure. Automate.'
         boost += (1 - boost) * 0.06
         rate += (boost - rate) * 0.2
         const done = Math.abs(rate - 1) < 0.01
-        for (const a of anims!) a.playbackRate = done ? 1 : rate
+        for (const a of anims) a.playbackRate = done ? 1 : rate
         raf = done ? 0 : requestAnimationFrame(tick)
       }
       addEventListener(
@@ -86,7 +118,8 @@ const headline = landing.displayName || 'Analyze. Secure. Automate.'
           const speed = Math.abs(scrollY - lastY) / Math.max(now - lastT, 1) // px per ms
           lastY = scrollY
           lastT = now
-          anims ??= [...document.querySelectorAll('.marquee-track')].flatMap((el) => el.getAnimations())
+          if (root.classList.contains('reduce-motion')) return
+          if (!raf) anims = [...document.querySelectorAll('.marquee-track')].flatMap((el) => el.getAnimations())
           boost = Math.max(boost, Math.min(1 + speed * 1.5, 4))
           if (!raf) raf = requestAnimationFrame(tick)
         },
