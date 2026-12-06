@@ -488,7 +488,9 @@ body {
 }
 .marquee-track {
   display: inline-flex;
-  gap: 3rem;
+  gap: var(--gap, 3rem);
+  /* Trailing gap makes the track exactly 2 copies wide, so -50% lands on the seam (no jump at loop end). */
+  padding-right: var(--gap, 3rem);
   animation: k-marquee-left var(--speed, 30s) linear infinite;
 }
 .marquee-track.reverse {
